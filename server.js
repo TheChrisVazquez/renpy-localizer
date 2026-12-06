@@ -188,7 +188,12 @@ async function handleApi(req, res, url) {
 
   if (url.pathname === '/api/analyze') {
     if (!body.path || typeof body.path !== 'string') return send(res, 400, { error: 'Falta la carpeta.' });
-    const games = findGames(body.path.trim().replace(/^"|"$/g, ''));
+    let games;
+    try {
+      games = findGames(body.path.trim().replace(/^"|"$/g, ''));
+    } catch (e) {
+      return send(res, 400, { error: e.message });
+    }
     return send(res, 200, { games: games.map(publicGame) });
   }
 
