@@ -3,27 +3,29 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="rl-token" content="__RL_TOKEN__">
   <title>Ren'Py Localizer · Inglés → Español (Latinoamérica)</title>
-  <link rel="stylesheet" href="/styles.css">
+  <style>
+/*__STYLES__*/
+  </style>
 </head>
 <body>
   <header class="top">
     <div class="wrap">
       <h1>Ren'Py Localizer</h1>
-      <p class="sub">Traduce juegos hechos con Ren'Py de <strong>inglés</strong> a <strong>español latinoamericano</strong>.</p>
+      <p class="sub">Traduce juegos hechos con Ren'Py de <strong>inglés</strong> a <strong>español latinoamericano</strong>. Funciona en este navegador; solo los textos del juego se envían a Google Translate.</p>
     </div>
   </header>
 
   <main class="wrap">
+    <div id="browser-note" class="msg warn" hidden></div>
+
     <!-- 1. Juego -->
-    <section class="card" id="step-game">
+    <section class="card">
       <h2><span class="num">1</span> Carpeta del juego</h2>
-      <p class="hint">La carpeta donde está el <code>.exe</code> del juego (la que contiene <code>game</code>, <code>lib</code> y <code>renpy</code>). También puedes elegir una carpeta de arriba: se busca dentro.</p>
+      <p class="hint">Elige la carpeta donde está el <code>.exe</code> del juego (la que contiene <code>game</code>, <code>lib</code> y <code>renpy</code>). También sirve una carpeta de más arriba: se busca dentro. El navegador te pedirá permiso para leer y guardar en ella.</p>
       <div class="row">
-        <input id="path" type="text" placeholder="C:\Juegos\MiJuego-1.0-pc" spellcheck="false" autocomplete="off">
-        <button id="browse" class="secondary" type="button">Examinar…</button>
-        <button id="analyze" type="button">Analizar</button>
+        <button id="pick" type="button">Elegir carpeta del juego…</button>
+        <input id="pick-fallback" type="file" webkitdirectory multiple hidden>
       </div>
       <div id="game-error" class="msg error" hidden></div>
       <div id="game-choices" hidden>
@@ -34,7 +36,7 @@
     </section>
 
     <!-- 2. Opciones -->
-    <section class="card" id="step-options">
+    <section class="card">
       <h2><span class="num">2</span> Opciones</h2>
       <div class="lang">
         <div><span class="label">Idioma de origen</span><span class="pill">Inglés</span></div>
@@ -48,22 +50,22 @@
           <input id="apikey" type="password" placeholder="Sin clave se usa el traductor gratuito de Google" autocomplete="off" spellcheck="false">
           <button id="togglekey" class="secondary small" type="button">Ver</button>
         </div>
-        <span class="hint">Con clave es más rápido y estable. <strong>No se guarda</strong>: solo vive en esta pestaña y se usa para esta traducción.</span>
+        <span class="hint">Con clave es más rápido y estable. <strong>No se guarda</strong>: solo se usa mientras esta página esté abierta.</span>
       </label>
 
       <label class="check">
         <input id="force" type="checkbox" checked>
         <span>
           <strong>Iniciar el juego en español</strong><br>
-          <span class="hint">Muchos juegos no tienen botón para elegir un idioma nuevo. Esto agrega <code>game/zz_renpy_localizer_spanish.rpy</code> para que arranque en español. Desmárcalo y vuelve a traducir para quitarlo.</span>
+          <span class="hint">Muchos juegos no tienen un botón para elegir un idioma nuevo. Esto agrega <code>game/zz_renpy_localizer_spanish.rpy</code> para que el juego arranque en español. Si lo desmarcas y vuelves a traducir, se quita.</span>
         </span>
       </label>
     </section>
 
     <!-- 3. Traducir -->
-    <section class="card" id="step-run">
+    <section class="card">
       <h2><span class="num">3</span> Traducir</h2>
-      <p class="hint">Se crean archivos nuevos en <code>game/tl/spanish/</code>. No se modifica ni se borra ningún archivo original del juego. Si el juego se actualiza, vuelve a ejecutarlo: solo se traduce lo nuevo.</p>
+      <p class="hint">Se crean archivos nuevos en <code>game/tl/spanish/</code>. No se modifica ni se borra ningún archivo original del juego. Si el juego se actualiza, vuelve a traducirlo: solo se traduce lo nuevo.</p>
       <div class="row">
         <button id="start" class="primary" type="button" disabled>Traducir al español</button>
         <button id="cancel" class="danger" type="button" hidden>Cancelar</button>
@@ -88,9 +90,12 @@
   </main>
 
   <footer class="wrap foot">
-    Usa el propio motor del juego (Ren'Py) para generar las traducciones, así los identificadores y el formato son exactos.
+    Lee los scripts compilados del juego (también dentro de los .rpa) y genera las traducciones con el mismo formato e identificadores que Ren'Py.
+    <button id="clear-cache" class="link" type="button">Borrar caché de traducciones</button>
   </footer>
 
-  <script src="/app.js" type="module"></script>
+  <script type="module">
+/*__SCRIPT__*/
+  </script>
 </body>
 </html>

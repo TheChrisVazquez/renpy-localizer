@@ -1,12 +1,11 @@
 {
   "name": "renpy-localizer",
-  "version": "1.0.0",
-  "description": "Traductor de juegos Ren'Py de inglés a español latinoamericano con interfaz web.",
+  "version": "2.0.0",
+  "description": "Traductor de juegos Ren'Py de inglés a español latinoamericano en un solo archivo HTML.",
   "type": "module",
   "private": true,
-  "engines": { "node": ">=20.3" },
   "scripts": {
-    "start": "node server.js",
-    "test": "node --test test/"
+    "build": "node build.mjs",
+    "test": "node build.mjs && node --test test/"
   }
 }

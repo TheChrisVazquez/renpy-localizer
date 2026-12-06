@@ -27,3 +27,4 @@ data/
 
 # Juegos de prueba (no se suben)
 TheFreakCircus-*/
+test/.bundle.tmp.mjs

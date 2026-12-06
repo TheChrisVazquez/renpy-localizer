@@ -162,3 +162,14 @@ table.samples th { color: var(--muted); font-weight: 600; }
 table.samples td { white-space: pre-wrap; word-break: break-word; width: 50%; }
 
 .foot { color: var(--muted); font-size: 13px; padding-bottom: 32px; }
+
+a.button {
+  display: inline-block; text-decoration: none;
+  font-weight: 600; padding: 9px 16px; border-radius: 8px;
+  background: var(--accent); color: var(--accent-ink);
+}
+button.link {
+  background: none; border: none; padding: 0; margin-left: 6px;
+  color: var(--muted); text-decoration: underline; font-weight: 400; font-size: 13px;
+}
+#result h3 { margin-top: 16px; }

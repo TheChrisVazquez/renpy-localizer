@@ -1,0 +1,3107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ren'Py Localizer · Inglés → Español (Latinoamérica)</title>
+  <style>
+:root {
+  --bg: #f4f2ee;
+  --card: #ffffff;
+  --ink: #1d1b19;
+  --muted: #6b6560;
+  --line: #e3ded7;
+  --accent: #b3263e;
+  --accent-ink: #ffffff;
+  --ok: #2f7d4f;
+  --warn-bg: #fff6e0;
+  --warn-line: #e9c46a;
+  --err-bg: #fde8e8;
+  --err-line: #e5a3a3;
+  --code: #f1ede7;
+  --radius: 12px;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #161414;
+    --card: #211e1d;
+    --ink: #eeeae6;
+    --muted: #a29b95;
+    --line: #36312f;
+    --accent: #e0526a;
+    --accent-ink: #1a0e10;
+    --ok: #6cc28f;
+    --warn-bg: #352b14;
+    --warn-line: #7d6420;
+    --err-bg: #3a1c1c;
+    --err-line: #7a3434;
+    --code: #2c2826;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.wrap { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+
+.top { padding: 32px 0 12px; }
+.top h1 { margin: 0; font-size: 28px; letter-spacing: -0.02em; }
+.top .sub { margin: 4px 0 0; color: var(--muted); }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  margin: 16px 0;
+}
+
+h2 { margin: 0 0 8px; font-size: 18px; display: flex; align-items: center; gap: 10px; }
+.num {
+  display: inline-grid; place-items: center;
+  width: 26px; height: 26px; border-radius: 50%;
+  background: var(--accent); color: var(--accent-ink);
+  font-size: 14px; font-weight: 700;
+}
+
+.hint { color: var(--muted); font-size: 13.5px; margin: 4px 0 10px; }
+code { background: var(--code); padding: 1px 5px; border-radius: 5px; font-size: 0.92em; }
+
+.row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.row.between { justify-content: space-between; }
+.row input[type="text"], .row input[type="password"] { flex: 1 1 320px; }
+
+input[type="text"], input[type="password"] {
+  font: inherit;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--ink);
+  min-width: 0;
+}
+input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+button {
+  font: inherit; font-weight: 600;
+  padding: 9px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--accent-ink);
+  cursor: pointer;
+}
+button.secondary { background: transparent; color: var(--ink); border-color: var(--line); }
+button.danger { background: transparent; color: var(--accent); }
+button.small { padding: 6px 10px; font-size: 13px; }
+button.primary { padding: 11px 22px; font-size: 16px; }
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+button:not(:disabled):hover { filter: brightness(1.08); }
+
+.msg { border-radius: 8px; padding: 10px 12px; margin-top: 12px; font-size: 14px; white-space: pre-wrap; }
+.msg.error { background: var(--err-bg); border: 1px solid var(--err-line); }
+.msg.warn { background: var(--warn-bg); border: 1px solid var(--warn-line); }
+.msg.ok { border: 1px solid var(--ok); }
+
+.info { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 12px; }
+.info dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 0; }
+.info dt { color: var(--muted); }
+.info dd { margin: 0; word-break: break-all; }
+.good { color: var(--ok); font-weight: 600; }
+
+.choices { display: grid; gap: 8px; }
+.choices button { text-align: left; background: transparent; color: var(--ink); border-color: var(--line); }
+
+.lang { display: flex; align-items: end; gap: 14px; margin: 6px 0 16px; flex-wrap: wrap; }
+.lang .arrow { font-size: 20px; color: var(--muted); padding-bottom: 4px; }
+.label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 4px; }
+.label em { font-style: normal; opacity: 0.8; }
+.pill { display: inline-block; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line); font-weight: 600; }
+
+.field { display: block; margin-bottom: 14px; }
+.check { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; }
+.check input { margin-top: 4px; width: 18px; height: 18px; accent-color: var(--accent); }
+
+.phases { list-style: none; padding: 0; margin: 16px 0 12px; display: grid; gap: 6px; }
+.phases li { display: flex; gap: 10px; align-items: center; color: var(--muted); }
+.phases li::before {
+  content: ""; width: 14px; height: 14px; border-radius: 50%;
+  border: 2px solid var(--line); flex: none;
+}
+.phases li.active { color: var(--ink); font-weight: 600; }
+.phases li.active::before { border-color: var(--accent); border-top-color: transparent; animation: spin 0.9s linear infinite; }
+.phases li.done { color: var(--ink); }
+.phases li.done::before { background: var(--ok); border-color: var(--ok); }
+.phases li.error::before { background: var(--accent); border-color: var(--accent); }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.bar { height: 10px; border-radius: 999px; background: var(--code); overflow: hidden; }
+#bar-fill { height: 100%; width: 0; background: var(--accent); transition: width 0.25s; }
+.status { font-size: 14px; }
+.count { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 14px; }
+
+details { margin-top: 12px; }
+summary { cursor: pointer; color: var(--muted); font-size: 14px; }
+pre#log {
+  max-height: 260px; overflow: auto;
+  background: var(--code); border-radius: 8px; padding: 10px;
+  font-size: 12px; line-height: 1.45; white-space: pre-wrap; word-break: break-word;
+}
+
+#result { margin-top: 16px; }
+#result h3 { margin: 0 0 8px; font-size: 17px; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 12px 0; }
+.stat { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+.stat b { display: block; font-size: 22px; font-variant-numeric: tabular-nums; }
+.stat span { color: var(--muted); font-size: 13px; }
+
+table.samples { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 8px; }
+table.samples th, table.samples td { text-align: left; vertical-align: top; padding: 7px 8px; border-bottom: 1px solid var(--line); }
+table.samples th { color: var(--muted); font-weight: 600; }
+table.samples td { white-space: pre-wrap; word-break: break-word; width: 50%; }
+
+.foot { color: var(--muted); font-size: 13px; padding-bottom: 32px; }
+
+a.button {
+  display: inline-block; text-decoration: none;
+  font-weight: 600; padding: 9px 16px; border-radius: 8px;
+  background: var(--accent); color: var(--accent-ink);
+}
+button.link {
+  background: none; border: none; padding: 0; margin-left: 6px;
+  color: var(--muted); text-decoration: underline; font-weight: 400; font-size: 13px;
+}
+#result h3 { margin-top: 16px; }
+
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <h1>Ren'Py Localizer</h1>
+      <p class="sub">Traduce juegos hechos con Ren'Py de <strong>inglés</strong> a <strong>español latinoamericano</strong>. Funciona en este navegador; solo los textos del juego se envían a Google Translate.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div id="browser-note" class="msg warn" hidden></div>
+
+    <!-- 1. Juego -->
+    <section class="card">
+      <h2><span class="num">1</span> Carpeta del juego</h2>
+      <p class="hint">Elige la carpeta donde está el <code>.exe</code> del juego (la que contiene <code>game</code>, <code>lib</code> y <code>renpy</code>). También sirve una carpeta de más arriba: se busca dentro. El navegador te pedirá permiso para leer y guardar en ella.</p>
+      <div class="row">
+        <button id="pick" type="button">Elegir carpeta del juego…</button>
+        <input id="pick-fallback" type="file" webkitdirectory multiple hidden>
+      </div>
+      <div id="game-error" class="msg error" hidden></div>
+      <div id="game-choices" hidden>
+        <p class="hint">Se encontraron varios juegos. Elige uno:</p>
+        <div id="game-list" class="choices"></div>
+      </div>
+      <div id="game-info" class="info" hidden></div>
+    </section>
+
+    <!-- 2. Opciones -->
+    <section class="card">
+      <h2><span class="num">2</span> Opciones</h2>
+      <div class="lang">
+        <div><span class="label">Idioma de origen</span><span class="pill">Inglés</span></div>
+        <div class="arrow">→</div>
+        <div><span class="label">Idioma destino</span><span class="pill">Español (Latinoamérica)</span></div>
+      </div>
+
+      <label class="field">
+        <span class="label">API key de Google Cloud Translation <em>(opcional)</em></span>
+        <div class="row">
+          <input id="apikey" type="password" placeholder="Sin clave se usa el traductor gratuito de Google" autocomplete="off" spellcheck="false">
+          <button id="togglekey" class="secondary small" type="button">Ver</button>
+        </div>
+        <span class="hint">Con clave es más rápido y estable. <strong>No se guarda</strong>: solo se usa mientras esta página esté abierta.</span>
+      </label>
+
+      <label class="check">
+        <input id="force" type="checkbox" checked>
+        <span>
+          <strong>Iniciar el juego en español</strong><br>
+          <span class="hint">Muchos juegos no tienen un botón para elegir un idioma nuevo. Esto agrega <code>game/zz_renpy_localizer_spanish.rpy</code> para que el juego arranque en español. Si lo desmarcas y vuelves a traducir, se quita.</span>
+        </span>
+      </label>
+    </section>
+
+    <!-- 3. Traducir -->
+    <section class="card">
+      <h2><span class="num">3</span> Traducir</h2>
+      <p class="hint">Se crean archivos nuevos en <code>game/tl/spanish/</code>. No se modifica ni se borra ningún archivo original del juego. Si el juego se actualiza, vuelve a traducirlo: solo se traduce lo nuevo.</p>
+      <div class="row">
+        <button id="start" class="primary" type="button" disabled>Traducir al español</button>
+        <button id="cancel" class="danger" type="button" hidden>Cancelar</button>
+      </div>
+
+      <div id="progress" hidden>
+        <ol id="phases" class="phases"></ol>
+        <div class="bar"><div id="bar-fill"></div></div>
+        <div class="row between">
+          <span id="status" class="status"></span>
+          <span id="count" class="count"></span>
+        </div>
+        <div id="warnings" class="msg warn" hidden></div>
+        <details id="log-box">
+          <summary>Registro detallado</summary>
+          <pre id="log"></pre>
+        </details>
+      </div>
+
+      <div id="result" hidden></div>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    Lee los scripts compilados del juego (también dentro de los .rpa) y genera las traducciones con el mismo formato e identificadores que Ren'Py.
+    <button id="clear-cache" class="link" type="button">Borrar caché de traducciones</button>
+  </footer>
+
+  <script type="module">
+// ---- src/md5.js ----
+const __mod_md5 = (() => {
+// MD5 (RFC 1321) sobre Uint8Array -> hex. Solo se usa para calcular
+// identificadores de traducción en .rpyc antiguos sin ranura 2.
+
+const S = [7, 12, 17, 22, 7, 12, 17, 22, 7, 12, 17, 22, 7, 12, 17, 22, 5, 9, 14, 20, 5, 9, 14, 20, 5, 9, 14, 20, 5, 9, 14, 20, 4, 11, 16, 23, 4, 11, 16, 23, 4, 11, 16, 23, 4, 11, 16, 23, 6, 10, 15, 21, 6, 10, 15, 21, 6, 10, 15, 21, 6, 10, 15, 21];
+const K = Array.from({ length: 64 }, (_, i) => Math.floor(Math.abs(Math.sin(i + 1)) * 2 ** 32) >>> 0);
+
+function md5Hex(bytes) {
+  const len = bytes.length;
+  const total = (((len + 8) >>> 6) + 1) * 64;
+  const buf = new Uint8Array(total);
+  buf.set(bytes);
+  buf[len] = 0x80;
+  const dv = new DataView(buf.buffer);
+  dv.setUint32(total - 8, (len * 8) >>> 0, true);
+  dv.setUint32(total - 4, Math.floor(len / 2 ** 29), true);
+
+  let a0 = 0x67452301;
+  let b0 = 0xefcdab89;
+  let c0 = 0x98badcfe;
+  let d0 = 0x10325476;
+  const M = new Uint32Array(16);
+
+  for (let off = 0; off < total; off += 64) {
+    for (let i = 0; i < 16; i++) M[i] = dv.getUint32(off + i * 4, true);
+    let A = a0;
+    let B = b0;
+    let C = c0;
+    let D = d0;
+    for (let i = 0; i < 64; i++) {
+      let F;
+      let g;
+      if (i < 16) {
+        F = (B & C) | (~B & D);
+        g = i;
+      } else if (i < 32) {
+        F = (D & B) | (~D & C);
+        g = (5 * i + 1) % 16;
+      } else if (i < 48) {
+        F = B ^ C ^ D;
+        g = (3 * i + 5) % 16;
+      } else {
+        F = C ^ (B | ~D);
+        g = (7 * i) % 16;
+      }
+      F = (F + A + K[i] + M[g]) >>> 0;
+      A = D;
+      D = C;
+      C = B;
+      B = (B + ((F << S[i]) | (F >>> (32 - S[i])))) >>> 0;
+    }
+    a0 = (a0 + A) >>> 0;
+    b0 = (b0 + B) >>> 0;
+    c0 = (c0 + C) >>> 0;
+    d0 = (d0 + D) >>> 0;
+  }
+
+  const out = new DataView(new ArrayBuffer(16));
+  [a0, b0, c0, d0].forEach((v, i) => out.setUint32(i * 4, v, true));
+  return Array.from(new Uint8Array(out.buffer), (b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+return { md5Hex };
+})();
+
+// ---- src/pickle.js ----
+const __mod_pickle = (() => {
+// Lector mínimo de pickle de Python (protocolos 0-5) suficiente para los
+// índices .rpa y los .rpyc de Ren'Py. Las clases de Python se convierten en
+// objetos JS: { __class__: 'renpy.ast.Say', ...atributos }.
+
+const utf8 = new TextDecoder('utf-8');
+const latin1 = new TextDecoder('latin1');
+
+class PyObject {
+  constructor(cls) {
+    this.__class__ = cls;
+  }
+}
+
+/** Marca de clase (lo que deja GLOBAL en la pila). */
+class PyClass {
+  constructor(module, name) {
+    this.module = module;
+    this.name = name;
+    this.full = module + '.' + name;
+  }
+}
+
+const MARK = Symbol('mark');
+
+// Clases que se convierten en valores nativos.
+function construct(cls, args) {
+  const n = cls.name;
+  const full = cls.full;
+
+  if (n === 'set' || n === 'frozenset' || n === 'list' || n === 'tuple' || full.endsWith('RevertableList') || full.endsWith('RevertableSet')) {
+    const a = args && args[0];
+    if (Array.isArray(a)) return [...a];
+    if (a instanceof Map) return [...a.keys()];
+    return [];
+  }
+  if (n === 'dict' || n === 'OrderedDict' || n === 'defaultdict' || full.endsWith('RevertableDict')) {
+    return new Map();
+  }
+  if (n === 'PyExpr' || n === 'str' || n === 'unicode') {
+    // PyExpr es un str con metadatos: nos quedamos con el texto.
+    return args && typeof args[0] === 'string' ? args[0] : '';
+  }
+  if (n === '_reconstructor' && args && args[0] instanceof PyClass) {
+    return construct(args[0], []);
+  }
+  const o = new PyObject(full);
+  if (args && args.length) o.__args__ = args;
+  return o;
+}
+
+function setState(obj, state) {
+  if (!(obj instanceof PyObject)) return;
+  const apply = (d) => {
+    if (d instanceof Map) {
+      for (const [k, v] of d) obj[String(k)] = v;
+    } else if (d && typeof d === 'object' && !Array.isArray(d)) {
+      Object.assign(obj, d);
+    }
+  };
+  const isDict = (d) => d === null || d instanceof Map || (d && typeof d === 'object' && !Array.isArray(d) && !(d instanceof Uint8Array));
+  if (Array.isArray(state) && state.length === 2 && isDict(state[0]) && isDict(state[1])) {
+    // (dict, slots)
+    apply(state[0]);
+    apply(state[1]);
+  } else if (Array.isArray(state)) {
+    // Estado propio (p. ej. PyCode: (versión, código, ubicación, modo, py)).
+    obj.__state__ = state;
+  } else {
+    apply(state);
+  }
+}
+
+/**
+ * Deserializa `bytes` (Uint8Array). Los dict quedan como Map; tuplas y listas
+ * como Array; bytes como Uint8Array.
+ */
+function unpickle(bytes) {
+  const dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  let pos = 0;
+  const stack = [];
+  const memo = new Map();
+
+  const u8 = () => bytes[pos++];
+  const u16 = () => {
+    const v = dv.getUint16(pos, true);
+    pos += 2;
+    return v;
+  };
+  const u32 = () => {
+    const v = dv.getUint32(pos, true);
+    pos += 4;
+    return v;
+  };
+  const i32 = () => {
+    const v = dv.getInt32(pos, true);
+    pos += 4;
+    return v;
+  };
+  const u64 = () => {
+    const lo = dv.getUint32(pos, true);
+    const hi = dv.getUint32(pos + 4, true);
+    pos += 8;
+    return hi * 2 ** 32 + lo;
+  };
+  const take = (n) => {
+    const b = bytes.subarray(pos, pos + n);
+    pos += n;
+    return b;
+  };
+  const line = () => {
+    let e = pos;
+    while (bytes[e] !== 0x0a) e++;
+    const s = latin1.decode(bytes.subarray(pos, e));
+    pos = e + 1;
+    return s;
+  };
+  const popMark = () => {
+    let i = stack.length - 1;
+    while (i >= 0 && stack[i] !== MARK) i--;
+    const items = stack.splice(i + 1);
+    stack.pop(); // la marca
+    return items;
+  };
+  const top = () => stack[stack.length - 1];
+  const longFrom = (b) => {
+    // entero little-endian con signo
+    let v = 0n;
+    for (let i = b.length - 1; i >= 0; i--) v = (v << 8n) | BigInt(b[i]);
+    if (b.length && b[b.length - 1] & 0x80) v -= 1n << BigInt(8 * b.length);
+    const n = Number(v);
+    return Number.isSafeInteger(n) ? n : v;
+  };
+  const setItem = (d, k, v) => {
+    if (d instanceof Map) d.set(k, v);
+    else if (d instanceof PyObject) d[String(k)] = v;
+  };
+  const pyStrEscape = (s) =>
+    s.replace(/\\(x[0-9a-fA-F]{2}|u[0-9a-fA-F]{4}|U[0-9a-fA-F]{8}|.)/g, (m, e) => {
+      if (e[0] === 'x' || e[0] === 'u' || e[0] === 'U') return String.fromCodePoint(parseInt(e.slice(1), 16));
+      return { n: '\n', r: '\r', t: '\t', '\\': '\\', "'": "'", '"': '"' }[e] ?? m;
+    });
+
+  for (;;) {
+    const op = u8();
+    switch (op) {
+      case 0x80: // PROTO
+        pos++;
+        break;
+      case 0x95: // FRAME
+        pos += 8;
+        break;
+      case 0x2e: // STOP
+        return stack.pop();
+      case 0x28: // MARK
+        stack.push(MARK);
+        break;
+      case 0x30: // POP
+        stack.pop();
+        break;
+      case 0x31: // POP_MARK
+        popMark();
+        break;
+      case 0x32: // DUP
+        stack.push(top());
+        break;
+      case 0x4e: // NONE
+        stack.push(null);
+        break;
+      case 0x88: // NEWTRUE
+        stack.push(true);
+        break;
+      case 0x89: // NEWFALSE
+        stack.push(false);
+        break;
+      case 0x49: {
+        // INT
+        const s = line();
+        stack.push(s === '01' ? true : s === '00' ? false : parseInt(s, 10));
+        break;
+      }
+      case 0x4a: // BININT
+        stack.push(i32());
+        break;
+      case 0x4b: // BININT1
+        stack.push(u8());
+        break;
+      case 0x4d: // BININT2
+        stack.push(u16());
+        break;
+      case 0x4c: // LONG
+        stack.push(parseInt(line(), 10));
+        break;
+      case 0x8a: // LONG1
+        stack.push(longFrom(take(u8())));
+        break;
+      case 0x8b: // LONG4
+        stack.push(longFrom(take(u32())));
+        break;
+      case 0x46: // FLOAT
+        stack.push(parseFloat(line()));
+        break;
+      case 0x47: {
+        // BINFLOAT (big endian)
+        stack.push(dv.getFloat64(pos, false));
+        pos += 8;
+        break;
+      }
+      case 0x53: {
+        // STRING
+        const s = line().trim();
+        stack.push(pyStrEscape(s.slice(1, -1)));
+        break;
+      }
+      case 0x54: // BINSTRING (str de Python 2)
+        stack.push(latin1.decode(take(i32())));
+        break;
+      case 0x55: // SHORT_BINSTRING
+        stack.push(latin1.decode(take(u8())));
+        break;
+      case 0x42: // BINBYTES
+        stack.push(take(u32()).slice());
+        break;
+      case 0x43: // SHORT_BINBYTES
+        stack.push(take(u8()).slice());
+        break;
+      case 0x8e: // BINBYTES8
+        stack.push(take(u64()).slice());
+        break;
+      case 0x96: // BYTEARRAY8
+        stack.push(take(u64()).slice());
+        break;
+      case 0x56: // UNICODE
+        stack.push(pyStrEscape(line()));
+        break;
+      case 0x58: // BINUNICODE
+        stack.push(utf8.decode(take(u32())));
+        break;
+      case 0x8c: // SHORT_BINUNICODE
+        stack.push(utf8.decode(take(u8())));
+        break;
+      case 0x8d: // BINUNICODE8
+        stack.push(utf8.decode(take(u64())));
+        break;
+      case 0x5d: // EMPTY_LIST
+        stack.push([]);
+        break;
+      case 0x61: {
+        // APPEND
+        const v = stack.pop();
+        const l = top();
+        if (Array.isArray(l)) l.push(v);
+        break;
+      }
+      case 0x65: {
+        // APPENDS
+        const items = popMark();
+        const l = top();
+        if (Array.isArray(l)) l.push(...items);
+        break;
+      }
+      case 0x6c: // LIST
+        stack.push(popMark());
+        break;
+      case 0x29: // EMPTY_TUPLE
+        stack.push([]);
+        break;
+      case 0x74: // TUPLE
+        stack.push(popMark());
+        break;
+      case 0x85: // TUPLE1
+        stack.push([stack.pop()]);
+        break;
+      case 0x86: {
+        // TUPLE2
+        const b = stack.pop();
+        const a = stack.pop();
+        stack.push([a, b]);
+        break;
+      }
+      case 0x87: {
+        // TUPLE3
+        const c = stack.pop();
+        const b = stack.pop();
+        const a = stack.pop();
+        stack.push([a, b, c]);
+        break;
+      }
+      case 0x7d: // EMPTY_DICT
+        stack.push(new Map());
+        break;
+      case 0x64: {
+        // DICT
+        const items = popMark();
+        const d = new Map();
+        for (let i = 0; i < items.length; i += 2) d.set(items[i], items[i + 1]);
+        stack.push(d);
+        break;
+      }
+      case 0x73: {
+        // SETITEM
+        const v = stack.pop();
+        const k = stack.pop();
+        setItem(top(), k, v);
+        break;
+      }
+      case 0x75: {
+        // SETITEMS
+        const items = popMark();
+        const d = top();
+        for (let i = 0; i < items.length; i += 2) setItem(d, items[i], items[i + 1]);
+        break;
+      }
+      case 0x8f: // EMPTY_SET
+        stack.push([]);
+        break;
+      case 0x90: {
+        // ADDITEMS
+        const items = popMark();
+        const s = top();
+        if (Array.isArray(s)) s.push(...items);
+        break;
+      }
+      case 0x91: // FROZENSET
+        stack.push(popMark());
+        break;
+      case 0x67: // GET
+        stack.push(memo.get(parseInt(line(), 10)));
+        break;
+      case 0x68: // BINGET
+        stack.push(memo.get(u8()));
+        break;
+      case 0x6a: // LONG_BINGET
+        stack.push(memo.get(u32()));
+        break;
+      case 0x70: // PUT
+        memo.set(parseInt(line(), 10), top());
+        break;
+      case 0x71: // BINPUT
+        memo.set(u8(), top());
+        break;
+      case 0x72: // LONG_BINPUT
+        memo.set(u32(), top());
+        break;
+      case 0x94: // MEMOIZE
+        memo.set(memo.size, top());
+        break;
+      case 0x63: {
+        // GLOBAL
+        const module = line();
+        const name = line();
+        stack.push(new PyClass(module, name));
+        break;
+      }
+      case 0x93: {
+        // STACK_GLOBAL
+        const name = stack.pop();
+        const module = stack.pop();
+        stack.push(new PyClass(module, name));
+        break;
+      }
+      case 0x52: {
+        // REDUCE
+        const args = stack.pop();
+        const cls = stack.pop();
+        stack.push(cls instanceof PyClass ? construct(cls, args) : null);
+        break;
+      }
+      case 0x81: {
+        // NEWOBJ
+        const args = stack.pop();
+        const cls = stack.pop();
+        stack.push(cls instanceof PyClass ? construct(cls, args) : null);
+        break;
+      }
+      case 0x92: {
+        // NEWOBJ_EX
+        stack.pop(); // kwargs
+        const args = stack.pop();
+        const cls = stack.pop();
+        stack.push(cls instanceof PyClass ? construct(cls, args) : null);
+        break;
+      }
+      case 0x6f: {
+        // OBJ
+        const items = popMark();
+        const cls = items.shift();
+        stack.push(cls instanceof PyClass ? construct(cls, items) : null);
+        break;
+      }
+      case 0x69: {
+        // INST
+        const module = line();
+        const name = line();
+        const items = popMark();
+        stack.push(construct(new PyClass(module, name), items));
+        break;
+      }
+      case 0x62: {
+        // BUILD
+        const state = stack.pop();
+        setState(top(), state);
+        break;
+      }
+      case 0x50: // PERSID
+        line();
+        stack.push(null);
+        break;
+      case 0x51: // BINPERSID
+        stack.pop();
+        stack.push(null);
+        break;
+      default:
+        throw new Error(`pickle: opcode no soportado 0x${op.toString(16)} en ${pos - 1}`);
+    }
+  }
+}
+
+
+return { unpickle, PyObject };
+})();
+
+// ---- src/archive.js ----
+const __mod_archive = (() => {
+// zlib, archivos .rpa y lectura de .rpyc.
+
+const { unpickle } = __mod_pickle;
+/** Descomprime datos zlib (Uint8Array -> Uint8Array). */
+async function inflate(data) {
+  const ds = new DecompressionStream('deflate');
+  const stream = new Blob([data]).stream().pipeThrough(ds);
+  return new Uint8Array(await new Response(stream).arrayBuffer());
+}
+
+const latin1Bytes = (s) => Uint8Array.from(s, (c) => c.charCodeAt(0) & 0xff);
+const utf8Strict = new TextDecoder('utf-8', { fatal: true });
+
+function fixName(k) {
+  if (k instanceof Uint8Array) return new TextDecoder().decode(k);
+  // En Python 2 los nombres venían como bytes (los leemos como latin-1).
+  if (/[\u0080-ÿ]/.test(k) && !/[^\u0000-ÿ]/.test(k)) {
+    try {
+      return utf8Strict.decode(latin1Bytes(k));
+    } catch {}
+  }
+  return k;
+}
+
+/**
+ * Lee el índice de un .rpa.
+ * `file` debe tener size y read(offset, length) -> Promise<Uint8Array>.
+ * Devuelve Map nombre -> [{ offset, length, prefix }].
+ */
+async function readRpaIndex(file) {
+  const head = new TextDecoder('latin1').decode(await file.read(0, Math.min(64, file.size)));
+  const first = head.split('\n')[0];
+  const parts = first.trim().split(/\s+/);
+
+  let offset;
+  let key = 0;
+  if (parts[0] === 'RPA-3.0' && parts.length >= 3) {
+    offset = parseInt(parts[1], 16);
+    key = parseInt(parts[2], 16);
+  } else if (parts[0] === 'RPA-2.0' && parts.length >= 2) {
+    offset = parseInt(parts[1], 16);
+  } else {
+    throw new Error(`formato de archivo no soportado (${parts[0] || 'desconocido'})`);
+  }
+
+  const raw = await file.read(offset, file.size - offset);
+  const index = unpickle(await inflate(raw));
+  const out = new Map();
+
+  for (const [k, list] of index) {
+    const name = fixName(k).replace(/\\/g, '/');
+    if (!list || !list.length) continue;
+    const parts = list.map((e) => {
+      let prefix = e[2] ?? '';
+      if (typeof prefix === 'string') prefix = latin1Bytes(prefix);
+      return {
+        offset: Number(BigInt(e[0]) ^ BigInt(key)),
+        length: Number(BigInt(e[1]) ^ BigInt(key)),
+        prefix,
+      };
+    });
+    out.set(name, parts);
+  }
+  return out;
+}
+
+/** Lee un archivo de dentro de un .rpa (prefijo + datos, como Ren'Py). */
+async function readFromRpa(file, parts) {
+  const chunks = [];
+  for (const p of parts) {
+    if (p.prefix?.length) chunks.push(p.prefix);
+    chunks.push(await file.read(p.offset, p.length));
+  }
+  if (chunks.length === 1) return chunks[0];
+  const total = chunks.reduce((n, c) => n + c.length, 0);
+  const out = new Uint8Array(total);
+  let o = 0;
+  for (const c of chunks) {
+    out.set(c, o);
+    o += c.length;
+  }
+  return out;
+}
+
+/**
+ * Lee un .rpyc. Devuelve { stmts, slot } usando la ranura 2 (ya con los
+ * bloques de traducción que Ren'Py usa al cargar) o la 1 si no hay 2.
+ */
+async function readRpyc(bytes, { forceSlot1 = false } = {}) {
+  const header = new TextDecoder('latin1').decode(bytes.subarray(0, 10));
+  let data;
+  let slot = 1;
+
+  if (header === 'RENPY RPC2') {
+    const dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+    const slots = new Map();
+    for (let pos = 10; pos + 12 <= bytes.length; pos += 12) {
+      const s = dv.getUint32(pos, true);
+      const start = dv.getUint32(pos + 4, true);
+      const len = dv.getUint32(pos + 8, true);
+      if (s === 0) break;
+      slots.set(s, [start, len]);
+    }
+    slot = slots.has(2) && !forceSlot1 ? 2 : 1;
+    const [start, len] = slots.get(slot) ?? [];
+    if (start === undefined) throw new Error('rpyc sin datos');
+    data = await inflate(bytes.subarray(start, start + len));
+  } else {
+    data = await inflate(bytes);
+  }
+
+  const root = unpickle(data);
+  // (data, stmts)
+  const stmts = Array.isArray(root) ? root[1] : null;
+  if (!Array.isArray(stmts)) throw new Error('rpyc con formato desconocido');
+  return { stmts, slot };
+}
+
+return { inflate, readRpaIndex, readFromRpa, readRpyc };
+})();
+
+// ---- src/renpy.js ----
+const __mod_renpy = (() => {
+// Reproduce lo que hace Ren'Py al generar traducciones (renpy/translation):
+// código canónico de los diálogos, bloques "translate", identificadores y
+// formato de los archivos tl/<idioma>/*.rpy.
+
+const { md5Hex } = __mod_md5;
+const cls = (n) => (n && typeof n === 'object' && n.__class__) || '';
+const isA = (n, name) => cls(n).endsWith('.' + name);
+const isSay = (n) => isA(n, 'Say') || isA(n, 'TranslateSay');
+
+// ---------------------------------------------------------------------------
+// Código canónico (Say.get_code, UserStatement.get_code)
+
+/** renpy.translation.encode_say_string */
+function encodeSayString(s) {
+  s = s.replace(/\\/g, '\\\\');
+  s = s.replace(/\n/g, '\\n');
+  s = s.replace(/"/g, '\\"');
+  s = s.replace(/(?<= ) /g, '\\ ');
+  return '"' + s + '"';
+}
+
+/** renpy.translation.quote_unicode */
+function quoteUnicode(s) {
+  return s
+    .replace(/\\/g, '\\\\')
+    .replace(/"/g, '\\"')
+    .replace(/\x07/g, '\\a')
+    .replace(/\x08/g, '\\b')
+    .replace(/\f/g, '\\f')
+    .replace(/\n/g, '\\n')
+    .replace(/\r/g, '\\r')
+    .replace(/\t/g, '\\t')
+    .replace(/\v/g, '\\v');
+}
+
+function argumentsCode(a) {
+  let args = (a.arguments ?? []).map((x) => [...x]);
+  let starred = new Set(a.starred_indexes ?? []);
+  let dstarred = new Set(a.doublestarred_indexes ?? []);
+
+  // ArgumentInfo antiguo (extrapos / extrakw).
+  if (a.starred_indexes === undefined && (a.extrapos || a.extrakw)) {
+    const length = args.length + (a.extrapos ? 1 : 0) + (a.extrakw ? 1 : 0);
+    if (a.extrapos) {
+      starred = new Set([length - 1]);
+      args.push([null, a.extrapos]);
+    }
+    if (a.extrakw) {
+      dstarred = new Set([length - 1]);
+      args.push([null, a.extrakw]);
+    }
+    if (a.extrapos && a.extrakw) starred = new Set([length - 2]);
+  }
+
+  const l = args.map(([kw, expr], i) => {
+    if (starred.has(i)) return '*' + expr;
+    if (dstarred.has(i)) return '**' + expr;
+    if (kw !== null && kw !== undefined) return `${kw}=${expr}`;
+    return expr;
+  });
+  return '(' + l.join(', ') + ')';
+}
+
+function sayCode(n, filter) {
+  const rv = [];
+  if (n.who) rv.push(n.who);
+  if (n.attributes !== null && n.attributes !== undefined) rv.push(...n.attributes);
+  if (n.temporary_attributes && n.temporary_attributes.length) {
+    rv.push('@');
+    rv.push(...n.temporary_attributes);
+  }
+  let what = n.what;
+  if (filter) what = filter(what);
+  rv.push(encodeSayString(what));
+  if (n.interact === false) rv.push('nointeract');
+  if (n.identifier && n.explicit_identifier) {
+    rv.push('id');
+    rv.push(n.identifier);
+  }
+  if (n.arguments) rv.push(argumentsCode(n.arguments));
+  if (n.with_) {
+    rv.push('with');
+    rv.push(n.with_);
+  }
+  return rv.join(' ');
+}
+
+function nodeCode(n, filter) {
+  if (isSay(n)) return sayCode(n, filter);
+  if (isA(n, 'UserStatement')) return n.line;
+  throw new Error('Sentencia no traducible: ' + cls(n));
+}
+
+// ---------------------------------------------------------------------------
+// Recorrido del AST (equivalente a get_children)
+
+function childBlocks(n) {
+  const out = [];
+  const c = cls(n);
+  if (Array.isArray(n.block)) out.push(n.block);
+  if (Array.isArray(n.code_block)) out.push(n.code_block);
+  if (Array.isArray(n.subparses)) for (const sp of n.subparses) if (sp && Array.isArray(sp.block)) out.push(sp.block);
+  if (c.endsWith('.If') && Array.isArray(n.entries)) for (const e of n.entries) if (Array.isArray(e?.[1])) out.push(e[1]);
+  if (c.endsWith('.Menu') && Array.isArray(n.items)) for (const it of n.items) if (Array.isArray(it?.[2])) out.push(it[2]);
+  return out;
+}
+
+/** Todas las sentencias en el orden de get_children. */
+function collapse(stmts, out = []) {
+  for (const n of stmts) {
+    if (!n || typeof n !== 'object') continue;
+    out.push(n);
+    for (const b of childBlocks(n)) collapse(b, out);
+  }
+  return out;
+}
+
+// ---------------------------------------------------------------------------
+// Reestructuración (solo para .rpyc antiguos sin ranura 2)
+
+const RESTRUCTURE = ['Init', 'Label', 'Menu', 'While', 'If', 'UserStatement', 'TranslateBlock', 'TranslateEarlyBlock'];
+const enc = new TextEncoder();
+
+function restructure(stmts, globalIds) {
+  const st = { label: null, alternate: null, identifiers: new Set(), pre: new Set() };
+
+  for (const i of collapse(stmts)) {
+    if (isA(i, 'Say') && i.identifier !== undefined && i.identifier !== null) st.pre.add(i.identifier);
+  }
+
+  const idExists = (id) => st.identifiers.has(id) || globalIds.has(id);
+
+  const unique = (label, digest) => {
+    const base = label === null ? digest : label.replace(/\./g, '_') + '_' + digest;
+    let i = 0;
+    let suffix = '';
+    for (;;) {
+      const id = base + suffix;
+      if (!idExists(id) && !st.pre.has(id)) return id;
+      i++;
+      suffix = '_' + i;
+    }
+  };
+
+  const createTranslate = (block) => {
+    let bytes = [];
+    for (const n of block) bytes.push(...enc.encode(nodeCode(n) + '\r\n'));
+    const digest = md5Hex(Uint8Array.from(bytes)).slice(0, 8);
+    let identifier = unique(st.label, digest);
+
+    let idIdentifier = null;
+    for (const n of block) if (isSay(n) && n.identifier !== undefined && n.identifier !== null) idIdentifier = n.identifier;
+
+    let alternate = null;
+    if (st.alternate !== null) {
+      alternate = unique(st.alternate, digest);
+      identifier = idIdentifier || identifier;
+    } else if (idIdentifier !== null) {
+      alternate = identifier;
+      identifier = idIdentifier;
+    }
+
+    st.identifiers.add(identifier);
+    if (alternate !== null) st.identifiers.add(alternate);
+
+    return {
+      __class__: 'renpy.ast.Translate',
+      identifier,
+      alternate,
+      language: null,
+      block,
+      filename: block[0].filename,
+      linenumber: block[0].linenumber,
+    };
+  };
+
+  const callback = (children) => {
+    const out = [];
+    let group = [];
+    for (const i of children) {
+      if (isA(i, 'Label') && !i.hide) {
+        if (String(i.name).startsWith('_')) st.alternate = i.name;
+        else {
+          st.label = i.name;
+          st.alternate = null;
+        }
+      }
+      if (!isA(i, 'Translate')) {
+        if (RESTRUCTURE.some((r) => isA(i, r))) for (const b of childBlocks(i)) callback(b);
+      }
+      if (isA(i, 'Say')) {
+        group.push(i);
+        out.push(createTranslate(group));
+        group = [];
+      } else if (i.translatable === true) {
+        group.push(i);
+      } else {
+        if (group.length) {
+          out.push(createTranslate(group));
+          group = [];
+        }
+        out.push(i);
+      }
+    }
+    if (group.length) out.push(createTranslate(group));
+    children.splice(0, children.length, ...out);
+  };
+
+  callback(stmts);
+  return stmts;
+}
+
+// ---------------------------------------------------------------------------
+// Lo que Ren'Py toma de cada archivo (take_translates)
+
+/**
+ * Devuelve {
+ *   translates: [nodo Translate/TranslateSay con language None],
+ *   menuStrings: [{ line, text }],
+ *   langIds: Map idioma -> Set(identificadores),
+ *   langStrings: Map idioma -> Set(textos old),
+ * }
+ */
+function takeTranslates(stmts) {
+  const translates = [];
+  const menuStrings = [];
+  const langIds = new Map();
+  const langStrings = new Map();
+  const add = (map, lang, v) => {
+    if (!map.has(lang)) map.set(lang, new Set());
+    map.get(lang).add(v);
+  };
+
+  for (const n of collapse(stmts)) {
+    if (isA(n, 'Menu')) {
+      for (const it of n.items ?? []) {
+        let s = it?.[0];
+        if (typeof s !== 'string') continue;
+        s = s.replace(/%%/g, '%'); // config.old_substitutions (True por defecto)
+        menuStrings.push({ line: n.linenumber, text: s });
+      }
+    } else if (isA(n, 'Translate') || isA(n, 'TranslateSay')) {
+      if (n.language === null || n.language === undefined) translates.push(n);
+      else {
+        add(langIds, n.language, n.identifier);
+      }
+    } else if (isA(n, 'TranslateString')) {
+      if (n.language !== null && n.language !== undefined) add(langStrings, n.language, n.old);
+    }
+  }
+  return { translates, menuStrings, langIds, langStrings };
+}
+
+function blockOf(t) {
+  return isA(t, 'TranslateSay') ? [t] : t.block ?? [];
+}
+
+function isEmptyExtend(t) {
+  return blockOf(t).every((n) => nodeCode(n) === 'extend ""');
+}
+
+// ---------------------------------------------------------------------------
+// Escritura de archivos tl (mismo formato que renpy/translation/generation.py)
+
+/** Bloque de diálogo traducido. `tr(texto)` devuelve la traducción. */
+function dialogueBlock(t, language, tr) {
+  const block = blockOf(t);
+  let s = `# ${t.filename}:${t.linenumber}\n`;
+  s += `translate ${language} ${String(t.identifier).replace(/\./g, '_')}:\n\n`;
+  for (const n of block) s += '    # ' + nodeCode(n) + '\n';
+  for (const n of block) s += '    ' + nodeCode(n, tr) + '\n';
+  return s + '\n';
+}
+
+function stringsBlock(language, list, tr) {
+  let s = `translate ${language} strings:\n\n`;
+  for (const x of list) {
+    s += `    # ${x.where}:${x.line}\n`;
+    s += `    old "${quoteUnicode(x.text)}"\n`;
+    s += `    new "${quoteUnicode(tr(x.text))}"\n\n`;
+  }
+  return s;
+}
+
+return { encodeSayString, quoteUnicode, sayCode, nodeCode, collapse, restructure, takeTranslates, blockOf, isEmptyExtend, dialogueBlock, stringsBlock };
+})();
+
+// ---- src/strings.js ----
+const __mod_strings = (() => {
+// Extracción de cadenas traducibles _("..."), __("...") y _p("""...""")
+// igual que renpy/translation/scanstrings.py.
+
+/** renpy.lexer.list_logical_lines (simplificado: solo nos importa el texto). */
+function logicalLines(src) {
+  const data = src.replace(/^﻿/, '') + '\n\n';
+  const rv = [];
+  let pos = 0;
+  let number = 1;
+  const n = data.length;
+
+  while (pos < n) {
+    const start = number;
+    let line = '';
+    let depth = 0;
+
+    while (pos < n) {
+      const c = data[pos];
+
+      if (c === '\n' && !depth) {
+        if (/\S/.test(line)) rv.push({ line: start, text: line });
+        pos++;
+        number++;
+        line = '';
+        break;
+      }
+      if (c === '\n') number++;
+      if (c === '\r') {
+        pos++;
+        continue;
+      }
+      if (c === '\\' && data[pos + 1] === '\n') {
+        pos += 2;
+        number++;
+        line += '\\\n';
+        continue;
+      }
+      if ('([{'.includes(c)) depth++;
+      if ('}])'.includes(c) && depth) depth--;
+
+      if (c === '#') {
+        while (pos < n && data[pos] !== '\n') pos++;
+        continue;
+      }
+
+      if (c === '"' || c === "'" || c === '`') {
+        const delim = c;
+        let s = c;
+        pos++;
+        let escape = false;
+        let triple = false;
+        if (pos < n - 1 && data[pos] === delim && data[pos + 1] === delim) {
+          s += delim + delim;
+          pos += 2;
+          triple = true;
+        }
+        while (pos < n) {
+          const d = data[pos];
+          if (d === '\n') number++;
+          if (d === '\r') {
+            pos++;
+            continue;
+          }
+          if (escape) {
+            escape = false;
+            pos++;
+            s += d;
+            continue;
+          }
+          if (d === delim) {
+            if (!triple) {
+              pos++;
+              s += d;
+              break;
+            }
+            if (pos < n - 2 && data[pos + 1] === delim && data[pos + 2] === delim) {
+              pos += 3;
+              s += delim + delim + delim;
+              break;
+            }
+          }
+          if (d === '\\') escape = true;
+          s += d;
+          pos++;
+        }
+        line += s;
+        continue;
+      }
+
+      line += c;
+      pos++;
+    }
+  }
+  return rv;
+}
+
+const STRING_RE = new RegExp(
+  String.raw`\b_[_p]?\s*(\((?:[\s\\\n]*[uU]?(?:` +
+    String.raw`"""(?:\\.|\\\n|"{1,2}|[^\\"])*?"""` +
+    String.raw`|'''(?:\\.|\\\n|'{1,2}|[^\\'])*?'''` +
+    String.raw`|"(?:\\.|\\\n|[^\\"])*"` +
+    String.raw`|'(?:\\.|\\\n|[^\\'])*'` +
+    String.raw`))+\s*\))`,
+  'g',
+);
+
+const SIMPLE_ESC = { '\\': '\\', "'": "'", '"': '"', a: '\x07', b: '\b', f: '\f', n: '\n', r: '\r', t: '\t', v: '\v', '\n': '' };
+
+/** Decodifica el contenido de un literal de cadena de Python (no raw). */
+function pyUnescape(body) {
+  let out = '';
+  for (let i = 0; i < body.length; i++) {
+    const c = body[i];
+    if (c !== '\\' || i === body.length - 1) {
+      out += c;
+      continue;
+    }
+    const e = body[++i];
+    if (e in SIMPLE_ESC) out += SIMPLE_ESC[e];
+    else if (e >= '0' && e <= '7') {
+      let oct = e;
+      while (oct.length < 3 && body[i + 1] >= '0' && body[i + 1] <= '7') oct += body[++i];
+      out += String.fromCharCode(parseInt(oct, 8));
+    } else if (e === 'x' && /^[0-9a-fA-F]{2}/.test(body.slice(i + 1, i + 3))) {
+      out += String.fromCharCode(parseInt(body.slice(i + 1, i + 3), 16));
+      i += 2;
+    } else if (e === 'u' && /^[0-9a-fA-F]{4}/.test(body.slice(i + 1, i + 5))) {
+      out += String.fromCharCode(parseInt(body.slice(i + 1, i + 5), 16));
+      i += 4;
+    } else if (e === 'U' && /^[0-9a-fA-F]{8}/.test(body.slice(i + 1, i + 9))) {
+      out += String.fromCodePoint(parseInt(body.slice(i + 1, i + 9), 16));
+      i += 8;
+    } else {
+      out += '\\' + e;
+    }
+  }
+  return out;
+}
+
+/** eval() de "( 'a' "b" )": concatena los literales. */
+function evalStringGroup(expr) {
+  let s = expr.trim();
+  if (s.startsWith('(')) s = s.slice(1);
+  if (s.endsWith(')')) s = s.slice(0, -1);
+  let out = '';
+  let i = 0;
+  while (i < s.length) {
+    const c = s[i];
+    if (/[\s\\]/.test(c)) {
+      i++;
+      continue;
+    }
+    if (c === 'u' || c === 'U') {
+      i++;
+      continue;
+    }
+    const q3 = s.slice(i, i + 3);
+    const delim = q3 === '"""' || q3 === "'''" ? q3 : c;
+    i += delim.length;
+    let body = '';
+    while (i < s.length) {
+      if (s[i] === '\\') {
+        body += s[i] + (s[i + 1] ?? '');
+        i += 2;
+        continue;
+      }
+      if (s.startsWith(delim, i)) break;
+      body += s[i];
+      i++;
+    }
+    i += delim.length;
+    out += pyUnescape(body);
+  }
+  return out;
+}
+
+/** renpy.minstore._p */
+function underscoreP(s) {
+  const lines = s.split('\n').map((l) => l.trim());
+  if (lines.length && !lines[0]) lines.shift();
+  if (lines.length && !lines[lines.length - 1]) lines.pop();
+  let rv = '';
+  let para = [];
+  for (const l of lines) {
+    if (!l) {
+      rv += para.join(' ') + '\n\n';
+      para = [];
+    } else if (/\{p[^}]*\}$/.test(l)) {
+      para.push(l);
+      rv += para.join(' ');
+      para = [];
+    } else para.push(l);
+  }
+  return rv + para.join(' ');
+}
+
+/** scan_strings: [{ line, text }] de un archivo fuente. */
+function scanStrings(src) {
+  const rv = [];
+  for (const { line, text } of logicalLines(src)) {
+    STRING_RE.lastIndex = 0;
+    let m;
+    while ((m = STRING_RE.exec(text))) {
+      let s = m[1].replace(/\\\n/g, '');
+      s = evalStringGroup(s.trim());
+      if (m[0].startsWith('_p')) s = underscoreP(s);
+      if (s) rv.push({ line, text: s });
+    }
+  }
+  return rv;
+}
+
+// Prioridades de renpy/translation/scanstrings.py
+const REGULAR_PRIORITIES = [
+  ['script.rpy', 5, 'script.rpy'],
+  ['options.rpy', 10, 'options.rpy'],
+  ['gui.rpy', 20, 'gui.rpy'],
+  ['screens.rpy', 30, 'screens.rpy'],
+  ['', 100, 'launcher.rpy'],
+];
+
+const COMMON_PRIORITIES = [
+  ['_compat/', 420, 'obsolete.rpy'],
+  ['_layout/', 410, 'obsolete.rpy'],
+  ['00layout.rpy', 400, 'obsolete.rpy'],
+  ['00console.rpy', 320, 'developer.rpy'],
+  ['_developer/', 310, 'developer.rpy'],
+  ['_errorhandling.rpym', 220, 'error.rpy'],
+  ['00gamepad.rpy', 210, 'error.rpy'],
+  ['00gltest.rpy', 200, 'error.rpy'],
+  ['00gallery.rpy', 180, 'common.rpy'],
+  ['00compat.rpy', 180, 'common.rpy'],
+  ['00updater.rpy', 170, 'common.rpy'],
+  ['00gamepad.rpy', 160, 'common.rpy'],
+  ['00iap.rpy', 150, 'common.rpy'],
+  ['', 50, 'common.rpy'],
+];
+
+function priorityOf(elided, common) {
+  const pl = common ? COMMON_PRIORITIES : REGULAR_PRIORITIES;
+  for (const [prefix, p] of pl) if (elided.startsWith(prefix)) return p;
+  return 500;
+}
+
+return { logicalLines, evalStringGroup, underscoreP, scanStrings, REGULAR_PRIORITIES, COMMON_PRIORITIES, priorityOf };
+})();
+
+// ---- src/project.js ----
+const __mod_project = (() => {
+// Análisis de un juego Ren'Py desde una carpeta (sin ejecutar Ren'Py).
+//
+// La carpeta se accede con una interfaz mínima (ver fs-*.js):
+//   dir.list()            -> [{ name, kind: 'file' | 'directory' }]
+//   dir.dir(name)         -> dir | null
+//   dir.file(name)        -> file | null
+//   file.size, file.read(offset, length) -> Uint8Array
+
+const { readFromRpa, readRpaIndex, readRpyc } = __mod_archive;
+const { blockOf, dialogueBlock, isEmptyExtend, restructure, stringsBlock, takeTranslates } = __mod_renpy;
+const { priorityOf, scanStrings } = __mod_strings;
+const LANGUAGE = 'spanish';
+const MAX_PRIORITY = 299;
+const utf8 = new TextDecoder('utf-8');
+
+const readAll = (f) => f.read(0, f.size);
+const decodeText = (bytes) => utf8.decode(bytes).replace(/^﻿/, '');
+
+/** Busca la(s) carpeta(s) de juego dentro de la carpeta elegida. */
+async function findGameRoots(root) {
+  const isGameRoot = async (d) => {
+    const names = new Set((await d.list()).filter((e) => e.kind === 'directory').map((e) => e.name));
+    return names.has('game') && (names.has('renpy') || names.has('lib'));
+  };
+
+  if (await isGameRoot(root)) return [{ base: root, path: '' }];
+
+  // ¿Eligieron directamente la carpeta "game"?
+  const entries = await root.list();
+  const looksLikeGameDir = entries.some((e) => e.kind === 'file' && /\.(rpa|rpyc|rpy)$/i.test(e.name));
+
+  const found = [];
+  for (const e of entries) {
+    if (e.kind !== 'directory') continue;
+    const d1 = await root.dir(e.name);
+    if (await isGameRoot(d1)) {
+      found.push({ base: d1, path: e.name });
+      continue;
+    }
+    for (const e2 of await d1.list()) {
+      if (e2.kind !== 'directory') continue;
+      const d2 = await d1.dir(e2.name);
+      if (await isGameRoot(d2)) found.push({ base: d2, path: e.name + '/' + e2.name });
+    }
+  }
+  if (!found.length && looksLikeGameDir) return [{ base: null, gameDir: root, path: '' }];
+  return found;
+}
+
+async function walk(dir, prefix, out, skip) {
+  for (const e of await dir.list()) {
+    const rel = prefix + e.name;
+    if (e.kind === 'directory') {
+      if (skip(rel)) continue;
+      await walk(await dir.dir(e.name), rel + '/', out, skip);
+    } else {
+      out.set(rel, await dir.file(e.name));
+    }
+  }
+  return out;
+}
+
+/**
+ * Analiza el juego. `log(msg)` recibe mensajes de progreso.
+ */
+async function analyzeGame(root, log = () => {}, { forceSlot1 = false } = {}) {
+  const gameDir = root.gameDir ?? (await root.base.dir('game'));
+  const base = root.base;
+  const warnings = [];
+
+  // 1. Archivos del juego (sueltos y dentro de .rpa) ------------------------
+  log('Leyendo archivos del juego…');
+  const disk = await walk(gameDir, '', new Map(), (rel) => /^(saves|cache)$/i.test(rel) || rel.startsWith('.'));
+  const archived = new Map(); // nombre -> { file, parts }
+  for (const [rel, f] of disk) {
+    if (!/\.rpa$/i.test(rel)) continue;
+    try {
+      const idx = await readRpaIndex(f);
+      for (const [name, parts] of idx) if (!archived.has(name)) archived.set(name, { file: f, parts });
+      log(`Archivo ${rel}: ${idx.size} entradas.`);
+    } catch (e) {
+      warnings.push(`No se pudo leer ${rel}: ${e.message}`);
+    }
+  }
+
+  const has = (rel) => disk.has(rel) || archived.has(rel);
+  const read = async (rel) => {
+    if (disk.has(rel)) return readAll(disk.get(rel));
+    const a = archived.get(rel);
+    return a ? readFromRpa(a.file, a.parts) : null;
+  };
+  const allNames = [...new Set([...disk.keys(), ...archived.keys()])].sort();
+
+  // 2. Scripts compilados ----------------------------------------------------
+  const scripts = allNames.filter((n) => /\.rpym?c$/i.test(n) && !n.startsWith('tl/'));
+  const uncompiled = allNames.filter((n) => /\.rpym?$/i.test(n) && !n.startsWith('tl/') && !has(n + 'c'));
+  if (uncompiled.length) {
+    warnings.push(
+      `Hay scripts sin compilar (${uncompiled.slice(0, 5).join(', ')}${uncompiled.length > 5 ? '…' : ''}). ` +
+        'Abre el juego una vez para que Ren\'Py los compile y vuelve a analizar.',
+    );
+  }
+
+  const files = [];
+  const globalIds = new Set();
+  let oldFormat = 0;
+  for (const name of scripts) {
+    let parsed;
+    try {
+      parsed = await readRpyc(await read(name), { forceSlot1 });
+    } catch (e) {
+      warnings.push(`No se pudo leer ${name}: ${e.message}`);
+      continue;
+    }
+    let { stmts } = parsed;
+    if (parsed.slot === 1) {
+      oldFormat++;
+      restructure(stmts, globalIds);
+    }
+    const tk = takeTranslates(stmts);
+    for (const t of tk.translates) globalIds.add(t.identifier);
+
+    const srcName = name.slice(0, -1); // .rpyc -> .rpy, .rpymc -> .rpym
+    const renPy = srcName.replace(/\.rpym?$/i, '_ren.py');
+    const sourceName = has(srcName) ? srcName : has(renPy) ? renPy : null;
+    files.push({ name, srcName, sourceName, stmts, ...tk });
+  }
+  log(`${files.length} scripts compilados${oldFormat ? ` (${oldFormat} en formato antiguo)` : ''}.`);
+
+  // 3. Traducciones al español que ya existan ---------------------------------
+  const doneIds = new Set();
+  const doneStrings = new Set();
+  const tlPrefix = `tl/${LANGUAGE}/`;
+  for (const name of allNames) {
+    if (!name.startsWith(tlPrefix)) continue;
+    if (/\.rpym?c$/i.test(name)) {
+      try {
+        const tk = takeTranslates((await readRpyc(await read(name))).stmts);
+        for (const id of tk.langIds.get(LANGUAGE) ?? []) doneIds.add(id);
+        for (const s of tk.langStrings.get(LANGUAGE) ?? []) doneStrings.add(s);
+      } catch {}
+    } else if (/\.rpym?$/i.test(name)) {
+      parseTlSource(decodeText(await read(name)), doneIds, doneStrings);
+    }
+  }
+
+  // 4. Diálogos pendientes ------------------------------------------------------
+  const dialogue = []; // { tlFile, t }
+  let dialogueTotal = 0;
+  for (const f of files) {
+    for (const t of f.translates) {
+      dialogueTotal++;
+      if (doneIds.has(t.identifier) || (t.alternate && doneIds.has(t.alternate))) continue;
+      if (isEmptyExtend(t)) continue;
+      dialogue.push({ tlFile: tlFileName(f.srcName), t });
+    }
+  }
+
+  // 5. Cadenas (_(), menús, interfaz de Ren'Py) -----------------------------
+  const strings = [];
+  const addStrings = (list, info) => {
+    for (const s of list) strings.push({ ...s, ...info });
+  };
+
+  for (const f of files) {
+    const elided = f.sourceName ? f.sourceName : f.srcName;
+    const info = {
+      elided,
+      where: 'game/' + elided,
+      common: false,
+      sortName: 'game\\' + elided.replace(/\//g, '\\'),
+      priority: priorityOf(elided, false),
+    };
+    addStrings(f.menuStrings, info);
+    if (f.sourceName) {
+      addStrings(scanStrings(decodeText(await read(f.sourceName))), info);
+    } else {
+      // Sin fuente: buscamos _("...") dentro del código guardado en el .rpyc.
+      addStrings(scanStrings(codeStringsOf(f.stmts).join('\n')), { ...info, line: 0 });
+    }
+  }
+
+  let commonCount = 0;
+  const commonDir = base ? await base.dir('renpy').then((d) => d && d.dir('common')) : null;
+  if (commonDir) {
+    const common = await walk(commonDir, '', new Map(), () => false);
+    for (const [rel, f] of [...common].sort()) {
+      if (!/(\.rpym?|_ren\.py)$/i.test(rel)) continue;
+      const priority = priorityOf(rel, true);
+      if (priority > MAX_PRIORITY) continue;
+      commonCount++;
+      addStrings(scanStrings(decodeText(await readAll(f))), {
+        elided: rel,
+        where: 'renpy/common/' + rel,
+        common: true,
+        sortName: 'renpy\\common\\' + rel.replace(/\//g, '\\'),
+        priority,
+      });
+    }
+  } else {
+    warnings.push('No se encontró renpy/common: los textos de menús propios de Ren\'Py (Guardar, Cargar, Sí/No…) no se traducirán.');
+  }
+
+  strings.sort((a, b) => a.priority - b.priority || (a.sortName < b.sortName ? -1 : a.sortName > b.sortName ? 1 : 0) || a.line - b.line);
+  const seen = new Set();
+  const pendingStrings = [];
+  for (const s of strings) {
+    if (s.priority < 0 || s.priority > MAX_PRIORITY) continue;
+    if (seen.has(s.text)) continue;
+    seen.add(s.text);
+    if (doneStrings.has(s.text)) continue;
+    pendingStrings.push({ ...s, tlFile: s.common ? 'common.rpy' : tlFileName(s.elided) });
+  }
+
+  // 6. Fuentes tipográficas ------------------------------------------------------
+  const fonts = [];
+  const fontNames = allNames.filter((n) => /\.(ttf|otf)$/i.test(n));
+  for (const n of fontNames) {
+    try {
+      const missing = missingChars(await read(n), SPANISH_CHARS);
+      if (missing === null) continue;
+      fonts.push({ font: n, missing });
+    } catch {}
+  }
+
+  return {
+    base,
+    gameDir,
+    warnings,
+    stats: { scripts: files.length, dialogueTotal, commonFiles: commonCount },
+    dialogue,
+    strings: pendingStrings,
+    fonts,
+    hasSpanish: allNames.some((n) => n.startsWith(tlPrefix)),
+    forceFile: disk.has(FORCE_FILE),
+    texts() {
+      const out = [];
+      const s = new Set();
+      for (const d of this.dialogue) for (const n of blockOf(d.t)) if (typeof n.what === 'string' && !s.has(n.what)) s.add(n.what), out.push(n.what);
+      for (const x of this.strings) if (!s.has(x.text)) s.add(x.text), out.push(x.text);
+      return out;
+    },
+  };
+}
+
+/** Lee identificadores y "old" de un tl/spanish/*.rpy ya escrito. */
+function parseTlSource(src, ids, strings) {
+  const re = new RegExp(`^translate\\s+${LANGUAGE}\\s+([\\w.]+)\\s*:`, 'gm');
+  let m;
+  while ((m = re.exec(src))) if (m[1] !== 'strings' && m[1] !== 'python' && m[1] !== 'style') ids.add(m[1]);
+  const reOld = /^\s+old\s+("(?:\\.|[^\\"])*")\s*$/gm;
+  while ((m = reOld.exec(src))) strings.add(unquote(m[1]));
+}
+
+function unquote(lit) {
+  const body = lit.slice(1, -1);
+  return body.replace(/\\(.)/g, (_, c) => ({ n: '\n', r: '\r', t: '\t', a: '\x07', b: '\b', f: '\f', v: '\v' })[c] ?? c);
+}
+
+/** translation_filename: nombre del archivo tl para un script. */
+function tlFileName(elided) {
+  let f = elided;
+  if (f.endsWith('_ren.py')) f = f.slice(0, -7) + '.rpy';
+  if (f.endsWith('m')) f = f.slice(0, -1);
+  return f;
+}
+
+/** Cadenas de código Python/pantallas guardadas en el AST (para .rpyc sin fuente). */
+function codeStringsOf(stmts) {
+  const out = [];
+  const seen = new Set();
+  const visit = (v) => {
+    if (typeof v === 'string') {
+      if (v.includes('_(') || v.includes('_p(')) out.push(v);
+      return;
+    }
+    if (!v || typeof v !== 'object' || seen.has(v)) return;
+    seen.add(v);
+    if (v instanceof Uint8Array) return;
+    if (v instanceof Map) {
+      for (const x of v.values()) visit(x);
+      return;
+    }
+    for (const [k, x] of Object.entries(v)) if (k !== 'next' && k !== 'after') visit(x);
+  };
+  visit(stmts);
+  return out;
+}
+
+// ---------------------------------------------------------------------------
+// Salida
+
+/**
+ * Arma el contenido nuevo de cada archivo tl: Map nombre -> texto a agregar.
+ * `tr(texto)` devuelve la traducción de un texto.
+ */
+function buildOutput(project, tr) {
+  const out = new Map();
+  const append = (file, text) => out.set(file, (out.get(file) ?? '') + text);
+
+  for (const d of project.dialogue) append(d.tlFile, dialogueBlock(d.t, LANGUAGE, tr));
+
+  const byFile = new Map();
+  for (const s of project.strings) {
+    if (!byFile.has(s.tlFile)) byFile.set(s.tlFile, []);
+    byFile.get(s.tlFile).push(s);
+  }
+  for (const [file, list] of byFile) append(file, stringsBlock(LANGUAGE, list, tr));
+  return out;
+}
+
+const FORCE_FILE = 'zz_renpy_localizer_spanish.rpy';
+const FORCE_BODY =
+  '﻿# Generado por Ren\'Py Localizer\n' +
+  '# Hace que el juego inicie en español (game/tl/spanish).\n' +
+  '# Borra este archivo (y su .rpyc) para volver al idioma original.\n' +
+  '\n' +
+  'init 1500 python:\n' +
+  '    config.language = "spanish"\n';
+
+// ---------------------------------------------------------------------------
+// ¿La fuente tiene los caracteres del español?
+
+const SPANISH_CHARS = 'áéíóúñÁÉÍÓÚÑüÜ¿¡';
+
+function missingChars(data, chars) {
+  if (!data || data.length < 12) return null;
+  const dv = new DataView(data.buffer, data.byteOffset, data.byteLength);
+  const tag = String.fromCharCode(...data.subarray(0, 4));
+  if (tag === 'ttcf' || tag === 'wOFF' || tag === 'wOF2') return null;
+
+  const numTables = dv.getUint16(4);
+  let cmap = -1;
+  for (let i = 0; i < numTables; i++) {
+    const r = 12 + 16 * i;
+    if (String.fromCharCode(...data.subarray(r, r + 4)) === 'cmap') cmap = dv.getUint32(r + 8);
+  }
+  if (cmap < 0) return null;
+
+  const wanted = [...chars].map((c) => c.codePointAt(0));
+  const found = new Set();
+  const n = dv.getUint16(cmap + 2);
+  for (let i = 0; i < n; i++) {
+    const st = cmap + dv.getUint32(cmap + 4 + 8 * i + 4);
+    const fmt = dv.getUint16(st);
+    if (fmt === 4) {
+      const segx2 = dv.getUint16(st + 6);
+      const seg = segx2 / 2;
+      const ends = st + 14;
+      const starts = st + 16 + segx2;
+      const deltas = starts + segx2;
+      const ros = deltas + segx2;
+      for (const c of wanted) {
+        for (let j = 0; j < seg; j++) {
+          const s = dv.getUint16(starts + 2 * j);
+          const e = dv.getUint16(ends + 2 * j);
+          if (c < s || c > e) continue;
+          const ro = dv.getUint16(ros + 2 * j);
+          const delta = dv.getInt16(deltas + 2 * j);
+          let g;
+          if (ro === 0) g = (c + delta) & 0xffff;
+          else {
+            g = dv.getUint16(ros + 2 * j + ro + 2 * (c - s));
+            if (g) g = (g + delta) & 0xffff;
+          }
+          if (g) found.add(c);
+          break;
+        }
+      }
+    } else if (fmt === 12) {
+      const groups = dv.getUint32(st + 12);
+      for (let k = 0; k < groups; k++) {
+        const a = dv.getUint32(st + 16 + 12 * k);
+        const b = dv.getUint32(st + 20 + 12 * k);
+        const gid = dv.getUint32(st + 24 + 12 * k);
+        for (const c of wanted) if (c >= a && c <= b && gid + (c - a) !== 0) found.add(c);
+      }
+    }
+  }
+  return [...chars].filter((c) => !found.has(c.codePointAt(0))).join('');
+}
+
+return { LANGUAGE, findGameRoots, analyzeGame, parseTlSource, tlFileName, buildOutput, FORCE_FILE, FORCE_BODY, SPANISH_CHARS, missingChars };
+})();
+
+// ---- src/textproc.js ----
+const __mod_textproc = (() => {
+// Protección del texto de Ren'Py antes de mandarlo al traductor, y
+// validación/reconstrucción al recibirlo.
+//
+// Ren'Py mezcla texto con:
+//   {tag} {/tag} {w=0.2} {#comentario}   etiquetas de texto
+//   [variable] [obj.attr!t]               interpolación
+//   {{  [[                                llaves/corchetes literales
+//   %s %(nombre)s %A %%                   formatos de Python / strftime
+// Nada de eso puede cambiar al traducir, o el juego falla o se ve mal.
+
+const OPEN = '⟦'; // ⟦
+const CLOSE = '⟧'; // ⟧
+const FMT_RE = /%(?:\([^)]*\))?[-#0+]*\d*(?:\.\d+)?[a-zA-Z%]/y;
+const LETTER_RE = /[A-Za-z]/;
+
+/**
+ * Divide un texto de Ren'Py en partes de texto y "tokens" intocables.
+ * Devuelve null si el texto tiene llaves/corchetes mal formados.
+ */
+function tokenize(s) {
+  const parts = [];
+  let buf = '';
+  const flush = () => {
+    if (buf) parts.push({ t: 'text', v: buf });
+    buf = '';
+  };
+
+  let i = 0;
+  while (i < s.length) {
+    const c = s[i];
+
+    if (c === '{') {
+      if (s[i + 1] === '{') {
+        flush();
+        parts.push({ t: 'esc', v: '{{' });
+        i += 2;
+        continue;
+      }
+      const j = s.indexOf('}', i + 1);
+      if (j < 0) return null;
+      const inner = s.slice(i + 1, j);
+      if (inner.includes('{')) return null;
+      flush();
+      parts.push({ t: 'tag', v: s.slice(i, j + 1) });
+      i = j + 1;
+      continue;
+    }
+
+    if (c === '[') {
+      if (s[i + 1] === '[') {
+        flush();
+        parts.push({ t: 'esc', v: '[[' });
+        i += 2;
+        continue;
+      }
+      let depth = 0;
+      let j = i;
+      for (; j < s.length; j++) {
+        if (s[j] === '[') depth++;
+        else if (s[j] === ']') {
+          depth--;
+          if (depth === 0) break;
+        }
+      }
+      if (j >= s.length) return null;
+      flush();
+      parts.push({ t: 'interp', v: s.slice(i, j + 1) });
+      i = j + 1;
+      continue;
+    }
+
+    if (c === '%') {
+      FMT_RE.lastIndex = i;
+      const m = FMT_RE.exec(s);
+      if (m) {
+        flush();
+        parts.push({ t: 'fmt', v: m[0] });
+        i += m[0].length;
+        continue;
+      }
+    }
+
+    buf += c;
+    i++;
+  }
+  flush();
+  return parts;
+}
+
+const isToken = (p) => p.t !== 'text';
+const hasLetters = (s) => LETTER_RE.test(s);
+
+/**
+ * Prepara un texto para traducir.
+ * Resultado:
+ *   { skip: true, text }            -> no se traduce (se deja igual)
+ *   { skip: false, prefix, suffix, core, tokens, tagOrder, protectedText, ... }
+ */
+function prepare(text) {
+  if (text === '{#language name and font}') {
+    return { skip: true, text: 'Español', reason: 'language-name' };
+  }
+
+  const parts = tokenize(text);
+  if (!parts) return { skip: true, text, reason: 'malformed' };
+
+  // Prefijo: etiquetas y espacios al inicio (se conservan tal cual).
+  let start = 0;
+  let prefix = '';
+  while (start < parts.length) {
+    const p = parts[start];
+    if (p.t === 'tag' || p.t === 'esc') {
+      prefix += p.v;
+      start++;
+    } else if (p.t === 'text' && !p.v.trim()) {
+      prefix += p.v;
+      start++;
+    } else break;
+  }
+
+  let end = parts.length;
+  let suffix = '';
+  while (end > start) {
+    const p = parts[end - 1];
+    if (p.t === 'tag' || p.t === 'esc') {
+      suffix = p.v + suffix;
+      end--;
+    } else if (p.t === 'text' && !p.v.trim()) {
+      suffix = p.v + suffix;
+      end--;
+    } else break;
+  }
+
+  const core = parts.slice(start, end).map((p) => ({ ...p }));
+
+  // Espacios al borde del núcleo.
+  if (core.length && core[0].t === 'text') {
+    const lead = core[0].v.match(/^\s*/)[0];
+    prefix += lead;
+    core[0].v = core[0].v.slice(lead.length);
+  }
+  if (core.length && core[core.length - 1].t === 'text') {
+    const last = core[core.length - 1];
+    const trail = last.v.match(/\s*$/)[0];
+    suffix = trail + suffix;
+    last.v = last.v.slice(0, last.v.length - trail.length);
+  }
+
+  const plain = core.filter((p) => p.t === 'text').map((p) => p.v).join('');
+  if (!hasLetters(plain)) return { skip: true, text, reason: 'no-letters' };
+
+  const tokens = [];
+  const tagOrder = [];
+  let protectedText = '';
+  for (let i = 0; i < core.length; i++) {
+    const p = core[i];
+    if (p.t === 'text') {
+      protectedText += p.v;
+    } else {
+      const k = tokens.length;
+      // ¿Iba pegado al texto de al lado? (p. ej. "{b}we" o "word[x]")
+      const prev = core[i - 1];
+      const next = core[i + 1];
+      tokens.push({
+        ...p,
+        glueBefore: Boolean(prev && (prev.t !== 'text' || /\S$/.test(prev.v))),
+        glueAfter: Boolean(next && (next.t !== 'text' || /^\S/.test(next.v))),
+      });
+      if (p.t === 'tag') tagOrder.push(k);
+      protectedText += OPEN + k + CLOSE;
+    }
+  }
+
+  return {
+    skip: false,
+    text,
+    prefix,
+    suffix,
+    core,
+    tokens,
+    tagOrder,
+    protectedText,
+    newlines: countNewlines(plain),
+    hasFmt: core.some((p) => p.t === 'fmt'),
+  };
+}
+
+function countNewlines(s) {
+  let n = 0;
+  for (const c of s) if (c === '\n') n++;
+  return n;
+}
+
+/** Escapa lo que el traductor haya agregado y que Ren'Py interpretaría. */
+function escapePlain(s, hasFmt) {
+  let r = s.replace(/\{/g, '{{').replace(/\[/g, '[[');
+  if (hasFmt) r = r.replace(/%/g, '%%');
+  return r;
+}
+
+/**
+ * Reconstruye el texto a partir de la traducción del texto protegido.
+ * Devuelve { ok: true, text } o { ok: false, reason }.
+ */
+function finish(prep, translated) {
+  if (typeof translated !== 'string') return { ok: false, reason: 'sin respuesta' };
+
+  let t = translated.replace(new RegExp(OPEN + '\\s*(\\d+)\\s*' + CLOSE, 'g'), OPEN + '$1' + CLOSE);
+  t = t.trim();
+
+  const pieces = t.split(new RegExp(OPEN + '(\\d+)' + CLOSE));
+  // pieces: [texto, idx, texto, idx, ..., texto]
+  const seen = new Array(prep.tokens.length).fill(0);
+  const tagSeq = [];
+  let plain = '';
+
+  for (let i = 0; i < pieces.length; i++) {
+    if (i % 2 === 1) {
+      const k = Number(pieces[i]);
+      if (!(k >= 0 && k < prep.tokens.length)) return { ok: false, reason: 'marcador desconocido' };
+      seen[k]++;
+      if (prep.tokens[k].t === 'tag') tagSeq.push(k);
+    } else {
+      if (pieces[i].includes(OPEN) || pieces[i].includes(CLOSE)) {
+        return { ok: false, reason: 'marcador dañado' };
+      }
+      plain += pieces[i];
+    }
+  }
+
+  if (seen.some((n) => n !== 1)) return { ok: false, reason: 'marcadores perdidos o duplicados' };
+  if (tagSeq.join(',') !== prep.tagOrder.join(',')) return { ok: false, reason: 'etiquetas reordenadas' };
+  if (countNewlines(plain) !== prep.newlines) return { ok: false, reason: 'saltos de línea alterados' };
+  if (!plain.trim()) return { ok: false, reason: 'traducción vacía' };
+
+  // Google suele meter espacios junto a los marcadores: se quitan si el
+  // original no los tenía.
+  let out = '';
+  let glueNext = false;
+  for (let i = 0; i < pieces.length; i++) {
+    if (i % 2 === 1) {
+      const tk = prep.tokens[Number(pieces[i])];
+      if (tk.glueBefore) out = out.replace(/ +$/, '');
+      out += tk.v;
+      glueNext = tk.glueAfter;
+    } else {
+      let piece = pieces[i];
+      if (glueNext) piece = piece.replace(/^ +/, '');
+      out += escapePlain(latamFix(piece), prep.hasFmt);
+      glueNext = false;
+    }
+  }
+
+  return { ok: true, text: prep.prefix + out + prep.suffix };
+}
+
+/**
+ * Plan B: traducir cada tramo de texto por separado (entre etiquetas y por
+ * línea). La estructura queda garantizada; la calidad puede ser algo menor.
+ * Devuelve la lista de fragmentos a traducir.
+ */
+function segmentsOf(prep) {
+  const segs = [];
+  for (const p of prep.core) {
+    if (p.t !== 'text') continue;
+    for (const line of p.v.split('\n')) {
+      const core = line.trim();
+      if (core && hasLetters(core)) segs.push(core);
+    }
+  }
+  return segs;
+}
+
+/** Ensambla el plan B. `map` traduce cada fragmento de segmentsOf(). */
+function finishSegments(prep, map) {
+  let out = '';
+  for (const p of prep.core) {
+    if (p.t !== 'text') {
+      out += p.v;
+      continue;
+    }
+    out += p.v
+      .split('\n')
+      .map((line) => {
+        const core = line.trim();
+        if (!core || !hasLetters(core)) return line;
+        const lead = line.match(/^\s*/)[0];
+        const trail = line.match(/\s*$/)[0];
+        let tr = map.get(core);
+        if (typeof tr !== 'string' || !tr.trim()) tr = core;
+        tr = tr.replace(/\s*\n\s*/g, ' ').trim();
+        tr = tr.replace(new RegExp('[' + OPEN + CLOSE + ']', 'g'), '');
+        return lead + escapePlain(latamFix(tr), prep.hasFmt) + trail;
+      })
+      .join('\n');
+  }
+  return prep.prefix + out + prep.suffix;
+}
+
+// ---------------------------------------------------------------------------
+// Ajustes a español latinoamericano.
+// Solo cambios inequívocos: "coger" es vulgar en buena parte de LatAm.
+// ---------------------------------------------------------------------------
+
+const LATAM_WORDS = [
+  ['coger', 'tomar'], ['coge', 'toma'], ['coges', 'tomas'], ['cogemos', 'tomamos'],
+  ['cogen', 'toman'], ['cogí', 'tomé'], ['cogiste', 'tomaste'], ['cogió', 'tomó'],
+  ['cogimos', 'tomamos'], ['cogieron', 'tomaron'], ['cogido', 'tomado'], ['cogida', 'tomada'],
+  ['cogidos', 'tomados'], ['cogidas', 'tomadas'], ['cogiendo', 'tomando'], ['cogeré', 'tomaré'],
+  ['cogerás', 'tomarás'], ['cogerá', 'tomará'], ['cogeremos', 'tomaremos'], ['cogerán', 'tomarán'],
+  ['cogería', 'tomaría'], ['cógelo', 'tómalo'], ['cógela', 'tómala'], ['cógelos', 'tómalos'],
+  ['cógelas', 'tómalas'], ['cógeme', 'tómame'], ['cogerlo', 'tomarlo'], ['cogerla', 'tomarla'],
+  ['cogerlos', 'tomarlos'], ['cogerlas', 'tomarlas'], ['cogerte', 'tomarte'], ['cogerme', 'tomarme'],
+  ['zumo', 'jugo'], ['zumos', 'jugos'],
+];
+
+const LATAM_RE = new RegExp(
+  '(?<![\\p{L}\\p{N}])(' + LATAM_WORDS.map(([a]) => a).join('|') + ')(?![\\p{L}\\p{N}])',
+  'giu',
+);
+const LATAM_MAP = new Map(LATAM_WORDS);
+
+function matchCase(src, rep) {
+  if (src === src.toUpperCase() && src !== src.toLowerCase() && src.length > 1) return rep.toUpperCase();
+  if (src[0] === src[0].toUpperCase() && src[0] !== src[0].toLowerCase()) {
+    return rep[0].toUpperCase() + rep.slice(1);
+  }
+  return rep;
+}
+
+function latamFix(s) {
+  return s.replace(LATAM_RE, (m) => matchCase(m, LATAM_MAP.get(m.toLowerCase()) ?? m));
+}
+
+const MARK = { OPEN, CLOSE };
+
+return { tokenize, prepare, finish, segmentsOf, finishSegments, latamFix, MARK };
+})();
+
+// ---- src/translator.js ----
+const __mod_translator = (() => {
+// Clientes de Google Translate:
+//  - gratuito (endpoint público translate.googleapis.com, sin clave)
+//  - Cloud Translation API v2 con API key (más rápido y estable)
+
+const FREE_URL = 'https://translate.googleapis.com/translate_a/t?client=gtx&dt=t';
+const CLOUD_URL = 'https://translation.googleapis.com/language/translate/v2';
+
+class FatalTranslateError extends Error {}
+
+const sleep = (ms, signal) =>
+  new Promise((resolve, reject) => {
+    if (signal?.aborted) return reject(signal.reason ?? new Error('cancelado'));
+    const t = setTimeout(resolve, ms);
+    signal?.addEventListener(
+      'abort',
+      () => {
+        clearTimeout(t);
+        reject(signal.reason ?? new Error('cancelado'));
+      },
+      { once: true },
+    );
+  });
+
+function decodeEntities(s) {
+  return s
+    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
+    .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
+    .replace(/&quot;/g, '"')
+    .replace(/&apos;/g, "'")
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&amp;/g, '&');
+}
+
+class HttpError extends Error {
+  constructor(status, body) {
+    super(`HTTP ${status}`);
+    this.status = status;
+    this.body = body;
+  }
+}
+
+async function freeRequest(texts, { source, target, signal }) {
+  const url = `${FREE_URL}&sl=${encodeURIComponent(source)}&tl=${encodeURIComponent(target)}`;
+  const body = texts.map((t) => 'q=' + encodeURIComponent(t)).join('&');
+  const res = await fetch(url, {
+    method: 'POST',
+    headers: { 'content-type': 'application/x-www-form-urlencoded;charset=UTF-8' },
+    body,
+    signal: AbortSignal.any([signal, AbortSignal.timeout(60000)].filter(Boolean)),
+  });
+  const raw = await res.text();
+  if (!res.ok) throw new HttpError(res.status, raw.slice(0, 300));
+
+  let data = JSON.parse(raw);
+  if (typeof data === 'string') data = [data];
+  if (!Array.isArray(data)) throw new Error('respuesta inesperada del traductor');
+  return data.map((d) => (Array.isArray(d) ? d[0] : d));
+}
+
+async function cloudRequest(texts, { source, target, apiKey, signal }) {
+  const res = await fetch(`${CLOUD_URL}?key=${encodeURIComponent(apiKey)}`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json; charset=utf-8' },
+    body: JSON.stringify({ q: texts, source, target, format: 'text' }),
+    signal: AbortSignal.any([signal, AbortSignal.timeout(60000)].filter(Boolean)),
+  });
+  const raw = await res.text();
+  if (!res.ok) {
+    let msg = raw.slice(0, 300);
+    try {
+      msg = JSON.parse(raw).error.message;
+    } catch {}
+    if (res.status === 400 || res.status === 401 || res.status === 403) {
+      throw new FatalTranslateError(`La API key fue rechazada por Google (${res.status}): ${msg}`);
+    }
+    throw new HttpError(res.status, msg);
+  }
+  const data = JSON.parse(raw);
+  return data.data.translations.map((t) => t.translatedText);
+}
+
+/**
+ * Crea un traductor. translate(texts[]) -> traducciones[] (mismo orden).
+ */
+function createTranslator({ apiKey, source = 'en', target = 'es', signal, onWait } = {}) {
+  const useKey = Boolean(apiKey && apiKey.trim());
+  const opts = { source, target, apiKey: apiKey?.trim(), signal };
+  const request = useKey ? cloudRequest : freeRequest;
+
+  const limits = useKey
+    ? { maxItems: 100, maxChars: 20000, concurrency: 6, pause: 0 }
+    : { maxItems: 40, maxChars: 4500, concurrency: 2, pause: 250 };
+
+  async function withRetry(texts) {
+    const delays = [1000, 2000, 5000, 10000, 20000, 40000, 60000];
+    for (let attempt = 0; ; attempt++) {
+      try {
+        const out = await request(texts, opts);
+        if (out.length !== texts.length) {
+          const err = new Error('cantidad de respuestas distinta');
+          err.splitBatch = true;
+          throw err;
+        }
+        return out.map((t, i) => {
+          let s = typeof t === 'string' ? t : '';
+          if (s.includes('&') && !texts[i].includes('&')) s = decodeEntities(s);
+          return s;
+        });
+      } catch (e) {
+        if (e instanceof FatalTranslateError || signal?.aborted) throw e;
+        if (attempt >= delays.length) {
+          const why = e.status === 429 ? 'Google está limitando las solicitudes (429)' : e.message;
+          throw new FatalTranslateError(
+            `No se pudo traducir tras varios intentos: ${why}. ` +
+              'El progreso quedó guardado; vuelve a intentarlo en unos minutos' +
+              (useKey ? '.' : ' o usa una API key.'),
+          );
+        }
+        // Si un lote falla por su forma, probamos partirlo.
+        const splittable =
+          e.splitBatch || (e instanceof HttpError && [400, 413, 414].includes(e.status));
+        if (texts.length > 1 && splittable) {
+          const mid = Math.ceil(texts.length / 2);
+          const a = await withRetry(texts.slice(0, mid));
+          const b = await withRetry(texts.slice(mid));
+          return a.concat(b);
+        }
+        const wait = delays[attempt];
+        onWait?.(`Reintentando en ${Math.round(wait / 1000)} s (${e.message})`);
+        await sleep(wait, signal);
+      }
+    }
+  }
+
+  function makeBatches(texts) {
+    const batches = [];
+    let cur = [];
+    let chars = 0;
+    texts.forEach((t, i) => {
+      const len = t.length;
+      if (cur.length && (cur.length >= limits.maxItems || chars + len > limits.maxChars)) {
+        batches.push(cur);
+        cur = [];
+        chars = 0;
+      }
+      cur.push(i);
+      chars += len;
+    });
+    if (cur.length) batches.push(cur);
+    return batches;
+  }
+
+  /**
+   * Traduce `texts`; llama a onBatch(indices, traducciones) cuando termina cada lote.
+   */
+  async function translate(texts, onBatch) {
+    const result = new Array(texts.length);
+    const batches = makeBatches(texts);
+    let next = 0;
+
+    async function worker() {
+      while (next < batches.length) {
+        if (signal?.aborted) throw signal.reason ?? new Error('cancelado');
+        const idx = batches[next++];
+        const out = await withRetry(idx.map((i) => texts[i]));
+        idx.forEach((i, k) => (result[i] = out[k]));
+        await onBatch?.(idx, out);
+        if (limits.pause) await sleep(limits.pause, signal);
+      }
+    }
+
+    await Promise.all(Array.from({ length: Math.min(limits.concurrency, batches.length) }, worker));
+    return result;
+  }
+
+  return { translate, mode: useKey ? 'api-key' : 'gratuito' };
+}
+
+return { FatalTranslateError, createTranslator };
+})();
+
+// ---- src/pipeline.js ----
+const __mod_pipeline = (() => {
+// Flujo completo: textos pendientes -> Google -> archivos tl/spanish.
+// Independiente del navegador: recibe adaptadores para escribir y para caché.
+
+const { blockOf } = __mod_renpy;
+const { analyzeGame, buildOutput, FORCE_BODY, FORCE_FILE, LANGUAGE, parseTlSource } = __mod_project;
+const { finish, finishSegments, prepare, segmentsOf, tokenize } = __mod_textproc;
+const { createTranslator } = __mod_translator;
+/**
+ * Traduce los textos pendientes del proyecto.
+ * Devuelve { final: Map original->traducción, stats }.
+ */
+async function translateProject(project, { apiKey, cache, signal, ui }) {
+  const texts = project.texts();
+  const final = new Map();
+  const stats = { unique: texts.length, unchanged: 0, fromCache: 0, translated: 0, fallback: 0 };
+
+  const pending = [];
+  for (const text of texts) {
+    const prep = prepare(text);
+    if (prep.skip) {
+      final.set(text, prep.text);
+      stats.unchanged++;
+    } else if (cache.has(text)) {
+      final.set(text, cache.get(text));
+      stats.fromCache++;
+    } else pending.push(prep);
+  }
+  if (stats.fromCache) ui.log(`${stats.fromCache} textos salen de la caché (traducidos antes).`);
+  if (stats.unchanged) ui.log(`${stats.unchanged} textos no necesitan traducción (solo símbolos, variables o etiquetas).`);
+
+  let done = texts.length - pending.length;
+  ui.progress(done, texts.length);
+  if (!pending.length) return { final, stats };
+
+  const tr = createTranslator({ apiKey, signal, onWait: (m) => ui.log(m) });
+  ui.log(`Traduciendo ${pending.length} textos con Google (modo ${tr.mode})…`);
+
+  const fallback = [];
+  await tr.translate(
+    pending.map((p) => p.protectedText),
+    async (idx, out) => {
+      idx.forEach((i, k) => {
+        const r = finish(pending[i], out[k]);
+        if (r.ok) {
+          final.set(pending[i].text, r.text);
+          cache.set(pending[i].text, r.text);
+          stats.translated++;
+          done++;
+        } else fallback.push(pending[i]);
+      });
+      ui.progress(done, texts.length);
+      await cache.save();
+    },
+  );
+
+  if (fallback.length) {
+    ui.log(`${fallback.length} textos alteraban etiquetas o variables; se traducen por tramos para conservar el formato exacto…`);
+    const segs = [...new Set(fallback.flatMap(segmentsOf))];
+    const segMap = new Map();
+    await tr.translate(segs, async (idx, out) => idx.forEach((i, k) => segMap.set(segs[i], out[k])));
+    for (const prep of fallback) {
+      const t = finishSegments(prep, segMap);
+      final.set(prep.text, t);
+      cache.set(prep.text, t);
+      stats.fallback++;
+      done++;
+    }
+    ui.progress(done, texts.length);
+    await cache.save();
+  }
+  return { final, stats };
+}
+
+/** Firma estructural: etiquetas en orden + variables/formatos (sin orden). */
+function structure(s) {
+  const parts = tokenize(s);
+  if (!parts) return null;
+  const tags = parts.filter((p) => p.t === 'tag').map((p) => p.v);
+  const other = parts.filter((p) => p.t === 'interp' || (p.t === 'fmt' && p.v !== '%%')).map((p) => p.v).sort();
+  return tags.join('') + '|' + other.join('');
+}
+
+/** Comprueba que cada traducción conserve etiquetas y variables del original. */
+function checkTranslations(final) {
+  const errors = [];
+  for (const [src, dst] of final) {
+    if (typeof dst !== 'string') {
+      errors.push({ text: src, error: 'sin traducción' });
+      continue;
+    }
+    const a = structure(src);
+    if (a === null) continue; // el original ya venía mal formado: se dejó igual
+    if (a !== structure(dst)) errors.push({ text: src, translated: dst, error: 'etiquetas o variables distintas' });
+  }
+  return errors;
+}
+
+/**
+ * Escribe los archivos. `writer` (rutas relativas a la carpeta game):
+ *   readText(rel) -> string | null
+ *   writeText(rel, text)
+ *   remove(rel)
+ */
+async function writeOutput(project, final, writer, { forceSpanish }) {
+  const tr = (s) => {
+    const t = final.get(s);
+    if (typeof t !== 'string') throw new Error('Falta la traducción de: ' + s);
+    return t;
+  };
+  const out = buildOutput(project, tr);
+  const written = [];
+
+  for (const [file, text] of out) {
+    const rel = `tl/${LANGUAGE}/${file}`;
+    const prev = await writer.readText(rel);
+    // Igual que Ren'Py: BOM al crear; un salto de línea antes de lo agregado.
+    const body = prev === null ? '﻿\n' + text : prev + (prev.endsWith('\n') ? '' : '\n') + '\n' + text;
+    await writer.writeText(rel, body);
+    written.push(rel);
+  }
+
+  let force = 'unchanged';
+  if (forceSpanish) {
+    await writer.writeText(FORCE_FILE, FORCE_BODY);
+    force = 'created';
+  } else {
+    const prev = await writer.readText(FORCE_FILE);
+    if (prev !== null && prev.includes("Ren'Py Localizer")) {
+      await writer.remove(FORCE_FILE);
+      await writer.remove(FORCE_FILE + 'c');
+      force = 'removed';
+    }
+  }
+  return { written, force };
+}
+
+/** Relee los tl escritos y confirma que no quede nada pendiente. */
+async function verifyWritten(project, writer, written) {
+  const ids = new Set();
+  const olds = new Set();
+  for (const rel of written) parseTlSource((await writer.readText(rel)) ?? '', ids, olds);
+  const missingDialogue = project.dialogue.filter((d) => !ids.has(String(d.t.identifier).replace(/\./g, '_'))).length;
+  const missingStrings = project.strings.filter((s) => !olds.has(s.text)).length;
+  return { missingDialogue, missingStrings };
+}
+
+/** Todo junto. */
+async function runAll(root, { apiKey, forceSpanish, cache, writer, signal, ui, project = null }) {
+  ui.phase('analyze', 'Analizando el juego…');
+  project ??= await analyzeGame(root, (m) => ui.log(m));
+  for (const w of project.warnings) ui.warn(w);
+  for (const f of project.fonts) if (f.missing) ui.warn(`La fuente ${f.font} no tiene: ${f.missing} (esos caracteres se verían como cuadros si el juego la usa).`);
+
+  const dialogueLines = project.dialogue.reduce((n, d) => n + blockOf(d.t).filter((x) => typeof x.what === 'string').length, 0);
+  ui.log(`Pendiente: ${dialogueLines} líneas de diálogo y ${project.strings.length} textos de interfaz/menús.`);
+
+  ui.phase('translate', 'Traduciendo…');
+  const { final, stats } = await translateProject(project, { apiKey, cache, signal, ui });
+
+  const errors = checkTranslations(final);
+  if (errors.length) {
+    throw new Error(`${errors.length} traducciones no conservaron el formato; no se escribió nada.\n` + errors.slice(0, 5).map((e) => '• ' + e.text).join('\n'));
+  }
+
+  ui.phase('write', 'Escribiendo game/tl/spanish…');
+  if (signal?.aborted) throw signal.reason ?? new Error('Cancelado');
+  const { written, force } = await writeOutput(project, final, writer, { forceSpanish });
+
+  ui.phase('verify', 'Verificando lo escrito…');
+  const v = writer.canRead ? await verifyWritten(project, writer, written) : null;
+  if (v && (v.missingDialogue || v.missingStrings)) {
+    ui.warn(`Faltan ${v.missingDialogue} diálogos y ${v.missingStrings} textos en los archivos escritos.`);
+  }
+
+  const samples = [];
+  const changed = [...final].filter(([a, b]) => a !== b && a.length > 12);
+  for (let i = 0; i < Math.min(12, changed.length); i++) {
+    const [en, es] = changed[Math.floor((i * changed.length) / Math.min(12, changed.length))];
+    samples.push({ en, es });
+  }
+
+  return {
+    ok: !v || (!v.missingDialogue && !v.missingStrings),
+    stats: { ...stats, dialogue: dialogueLines, strings: project.strings.length },
+    written,
+    force,
+    verify: v,
+    samples,
+  };
+}
+
+return { translateProject, checkTranslations, writeOutput, verifyWritten, runAll };
+})();
+
+// ---- src/browser.js ----
+const __mod_browser = (() => {
+// Adaptadores para el navegador: carpetas (File System Access API o
+// <input webkitdirectory>), escritura, ZIP y caché en localStorage.
+
+const fileAdapter = (f) => ({
+  name: f.name,
+  size: f.size,
+  async read(offset, length) {
+    return new Uint8Array(await f.slice(offset, offset + length).arrayBuffer());
+  },
+  text: () => f.text(),
+});
+
+/** Carpeta real con permiso de escritura (Chrome / Edge). */
+function handleDir(handle) {
+  return {
+    name: handle.name,
+    handle,
+    async list() {
+      const out = [];
+      for await (const [name, h] of handle.entries()) out.push({ name, kind: h.kind });
+      return out;
+    },
+    async dir(name) {
+      try {
+        return handleDir(await handle.getDirectoryHandle(name));
+      } catch {
+        return null;
+      }
+    },
+    async file(name) {
+      try {
+        return fileAdapter(await (await handle.getFileHandle(name)).getFile());
+      } catch {
+        return null;
+      }
+    },
+  };
+}
+
+/** Escritura dentro de la carpeta game (FileSystemDirectoryHandle). */
+function handleWriter(gameHandle) {
+  const split = (rel) => rel.split('/').filter(Boolean);
+  const parent = async (parts, create) => {
+    let d = gameHandle;
+    for (const p of parts.slice(0, -1)) d = await d.getDirectoryHandle(p, { create });
+    return d;
+  };
+  return {
+    canRead: true,
+    async readText(rel) {
+      try {
+        const parts = split(rel);
+        const d = await parent(parts, false);
+        return await (await (await d.getFileHandle(parts.at(-1))).getFile()).text();
+      } catch {
+        return null;
+      }
+    },
+    async writeText(rel, text) {
+      const parts = split(rel);
+      const d = await parent(parts, true);
+      const fh = await d.getFileHandle(parts.at(-1), { create: true });
+      const w = await fh.createWritable();
+      await w.write(new Blob([text], { type: 'text/plain;charset=utf-8' }));
+      await w.close();
+    },
+    async remove(rel) {
+      try {
+        const parts = split(rel);
+        const d = await parent(parts, false);
+        await d.removeEntry(parts.at(-1));
+      } catch {}
+    },
+  };
+}
+
+/** Carpeta virtual a partir de <input type="file" webkitdirectory>. */
+function fileListDir(fileList) {
+  const root = { dirs: new Map(), files: new Map() };
+  let top = null;
+  for (const f of fileList) {
+    const parts = (f.webkitRelativePath || f.name).split('/');
+    top ??= parts[0];
+    let node = root;
+    for (const p of parts.slice(1, -1)) {
+      if (!node.dirs.has(p)) node.dirs.set(p, { dirs: new Map(), files: new Map() });
+      node = node.dirs.get(p);
+    }
+    node.files.set(parts.at(-1), f);
+  }
+  const wrap = (node, name) => ({
+    name,
+    node,
+    async list() {
+      return [
+        ...[...node.dirs.keys()].map((n) => ({ name: n, kind: 'directory' })),
+        ...[...node.files.keys()].map((n) => ({ name: n, kind: 'file' })),
+      ];
+    },
+    async dir(n) {
+      return node.dirs.has(n) ? wrap(node.dirs.get(n), n) : null;
+    },
+    async file(n) {
+      return node.files.has(n) ? fileAdapter(node.files.get(n)) : null;
+    },
+  });
+  return wrap(root, top ?? '');
+}
+
+/** Escritura en memoria (para descargar como ZIP). `gameDir` es de solo lectura. */
+function zipWriter(gameDir) {
+  const mem = new Map();
+  const removed = new Set();
+  const find = async (rel) => {
+    const parts = rel.split('/');
+    let d = gameDir;
+    for (const p of parts.slice(0, -1)) {
+      d = d && (await d.dir(p));
+    }
+    return d ? d.file(parts.at(-1)) : null;
+  };
+  return {
+    canRead: true,
+    files: mem,
+    removed,
+    async readText(rel) {
+      if (mem.has(rel)) return mem.get(rel);
+      if (removed.has(rel)) return null;
+      const f = await find(rel);
+      return f ? new TextDecoder().decode(await f.read(0, f.size)) : null;
+    },
+    async writeText(rel, text) {
+      mem.set(rel, text);
+    },
+    async remove(rel) {
+      mem.delete(rel);
+      removed.add(rel);
+    },
+  };
+}
+
+// ---------------------------------------------------------------------------
+// ZIP sin compresión
+
+const CRC_TABLE = (() => {
+  const t = new Uint32Array(256);
+  for (let n = 0; n < 256; n++) {
+    let c = n;
+    for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+    t[n] = c >>> 0;
+  }
+  return t;
+})();
+
+function crc32(bytes) {
+  let c = 0xffffffff;
+  for (let i = 0; i < bytes.length; i++) c = CRC_TABLE[(c ^ bytes[i]) & 0xff] ^ (c >>> 8);
+  return (c ^ 0xffffffff) >>> 0;
+}
+
+/** files: [{ name, text }] -> Blob */
+function makeZip(files) {
+  const enc = new TextEncoder();
+  const chunks = [];
+  const central = [];
+  let offset = 0;
+  const now = new Date();
+  const dosTime = (now.getHours() << 11) | (now.getMinutes() << 5) | (now.getSeconds() >> 1);
+  const dosDate = ((now.getFullYear() - 1980) << 9) | ((now.getMonth() + 1) << 5) | now.getDate();
+
+  for (const f of files) {
+    const name = enc.encode(f.name);
+    const data = enc.encode(f.text);
+    const crc = crc32(data);
+
+    const local = new DataView(new ArrayBuffer(30));
+    local.setUint32(0, 0x04034b50, true);
+    local.setUint16(4, 20, true);
+    local.setUint16(6, 0x0800, true); // nombres UTF-8
+    local.setUint16(8, 0, true);
+    local.setUint16(10, dosTime, true);
+    local.setUint16(12, dosDate, true);
+    local.setUint32(14, crc, true);
+    local.setUint32(18, data.length, true);
+    local.setUint32(22, data.length, true);
+    local.setUint16(26, name.length, true);
+    local.setUint16(28, 0, true);
+    chunks.push(local.buffer, name, data);
+
+    const cd = new DataView(new ArrayBuffer(46));
+    cd.setUint32(0, 0x02014b50, true);
+    cd.setUint16(4, 20, true);
+    cd.setUint16(6, 20, true);
+    cd.setUint16(8, 0x0800, true);
+    cd.setUint16(10, 0, true);
+    cd.setUint16(12, dosTime, true);
+    cd.setUint16(14, dosDate, true);
+    cd.setUint32(16, crc, true);
+    cd.setUint32(20, data.length, true);
+    cd.setUint32(24, data.length, true);
+    cd.setUint16(28, name.length, true);
+    cd.setUint32(42, offset, true);
+    central.push(cd.buffer, name);
+
+    offset += 30 + name.length + data.length;
+  }
+
+  const cdSize = central.reduce((n, c) => n + (c.byteLength ?? c.length), 0);
+  const end = new DataView(new ArrayBuffer(22));
+  end.setUint32(0, 0x06054b50, true);
+  end.setUint16(8, files.length, true);
+  end.setUint16(10, files.length, true);
+  end.setUint32(12, cdSize, true);
+  end.setUint32(16, offset, true);
+  return new Blob([...chunks, ...central, end.buffer], { type: 'application/zip' });
+}
+
+// ---------------------------------------------------------------------------
+// Caché de traducciones en el navegador
+
+function localCache(key = 'renpy-localizer:en-es') {
+  let map = new Map();
+  try {
+    map = new Map(Object.entries(JSON.parse(localStorage.getItem(key) || '{}')));
+  } catch {}
+  let dirty = false;
+  return {
+    has: (k) => map.has(k),
+    get: (k) => map.get(k),
+    set(k, v) {
+      map.set(k, v);
+      dirty = true;
+    },
+    async save() {
+      if (!dirty) return;
+      dirty = false;
+      try {
+        localStorage.setItem(key, JSON.stringify(Object.fromEntries(map)));
+      } catch {
+        // Sin espacio: la caché es opcional.
+      }
+    },
+    size: () => map.size,
+    clear() {
+      map = new Map();
+      try {
+        localStorage.removeItem(key);
+      } catch {}
+    },
+  };
+}
+
+return { handleDir, handleWriter, fileListDir, zipWriter, makeZip, localCache };
+})();
+globalThis.RenpyLocalizer = { md5: __mod_md5, pickle: __mod_pickle, archive: __mod_archive, renpy: __mod_renpy, strings: __mod_strings, project: __mod_project, textproc: __mod_textproc, translator: __mod_translator, pipeline: __mod_pipeline, browser: __mod_browser };
+// ---- src/app.js ----
+const __mod_app = (() => {
+// Interfaz del HTML.
+
+const { fileListDir, handleDir, handleWriter, localCache, makeZip, zipWriter } = __mod_browser;
+const { blockOf } = __mod_renpy;
+const { analyzeGame, findGameRoots, FORCE_FILE } = __mod_project;
+const { runAll } = __mod_pipeline;
+const $ = (id) => document.getElementById(id);
+const show = (el, on) => (el.hidden = !on);
+const esc = (s) =>
+  String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const fmt = (n) => Number(n).toLocaleString('es');
+
+const canWrite = typeof window.showDirectoryPicker === 'function';
+const cache = localCache();
+
+const PHASES = [
+  ['analyze', 'Analizar el juego'],
+  ['translate', 'Traducir con Google'],
+  ['write', 'Escribir game/tl/spanish'],
+  ['verify', 'Verificar lo escrito'],
+];
+
+let current = null; // { root, project, mode: 'write' | 'zip' }
+let running = null; // AbortController
+
+if (!canWrite) {
+  const n = $('browser-note');
+  n.innerHTML =
+    '<strong>Este navegador no permite guardar directamente en carpetas.</strong> Funciona igual, pero al final descargarás un ZIP ' +
+    'que debes descomprimir dentro de la carpeta del juego. Para guardar directo, abre este archivo en <strong>Chrome</strong> o <strong>Edge</strong>.';
+  show(n, true);
+}
+
+// ---------------------------------------------------------------------------
+// 1. Elegir carpeta
+
+function setError(msg) {
+  $('game-error').textContent = msg || '';
+  show($('game-error'), Boolean(msg));
+}
+
+$('pick').onclick = async () => {
+  setError('');
+  if (!canWrite) {
+    $('pick-fallback').click();
+    return;
+  }
+  let handle;
+  try {
+    handle = await window.showDirectoryPicker({ id: 'renpy-game', mode: 'readwrite' });
+  } catch (e) {
+    if (e?.name !== 'AbortError') setError('No se pudo abrir la carpeta: ' + e.message);
+    return;
+  }
+  await openRoot(handleDir(handle), 'write');
+};
+
+$('pick-fallback').onchange = async (ev) => {
+  const files = ev.target.files;
+  if (!files?.length) return;
+  await openRoot(fileListDir(files), 'zip');
+  ev.target.value = '';
+};
+
+async function openRoot(dir, mode) {
+  current = null;
+  show($('game-info'), false);
+  show($('game-choices'), false);
+  updateButtons();
+  $('pick').disabled = true;
+  try {
+    const roots = await findGameRoots(dir);
+    if (!roots.length) {
+      setError("No se encontró un juego Ren'Py en esa carpeta. Elige la carpeta que contiene el .exe del juego y las carpetas game, lib y renpy.");
+    } else if (roots.length === 1) {
+      await selectGame(roots[0], mode);
+    } else {
+      const list = $('game-list');
+      list.innerHTML = '';
+      for (const r of roots) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.innerHTML = `<strong>${esc(r.base?.name ?? r.path)}</strong><br><span class="hint">${esc(dir.name + '/' + r.path)}</span>`;
+        b.onclick = () => selectGame(r, mode);
+        list.appendChild(b);
+      }
+      show($('game-choices'), true);
+    }
+  } catch (e) {
+    setError(e.message);
+  } finally {
+    $('pick').disabled = false;
+  }
+}
+
+async function selectGame(root, mode) {
+  show($('game-choices'), false);
+  const info = $('game-info');
+  info.innerHTML = '<p class="hint">Analizando el juego…</p>';
+  show(info, true);
+  try {
+    const project = await analyzeGame(root);
+    current = { root, project, mode };
+    const dlg = project.dialogue.reduce((n, d) => n + blockOf(d.t).filter((x) => typeof x.what === 'string').length, 0);
+    const missingFonts = project.fonts.filter((f) => f.missing);
+    info.innerHTML = `
+      <dl>
+        <dt>Juego</dt><dd><strong>${esc(root.base?.name ?? 'game')}</strong></dd>
+        <dt>Scripts</dt><dd>${fmt(project.stats.scripts)} compilados</dd>
+        <dt>Por traducir</dt><dd><strong>${fmt(dlg)}</strong> líneas de diálogo y <strong>${fmt(project.strings.length)}</strong> textos de interfaz/menús</dd>
+        <dt>Español</dt><dd>${
+          project.hasSpanish ? '<span class="good">Ya existe game/tl/spanish</span> — solo se agregará lo que falte' : 'Aún no traducido'
+        }</dd>
+      </dl>
+      ${project.warnings.length ? `<div class="msg warn">${esc(project.warnings.map((w) => '⚠ ' + w).join('\n'))}</div>` : ''}
+      ${
+        missingFonts.length
+          ? `<div class="msg warn">${esc(missingFonts.map((f) => `⚠ La fuente ${f.font} no tiene: ${f.missing}`).join('\n'))}</div>`
+          : ''
+      }
+      ${!dlg && !project.strings.length ? '<div class="msg ok">Este juego ya está completamente traducido. Puedes volver a ejecutar para cambiar la opción de inicio en español.</div>' : ''}`;
+    $('force').checked = project.forceFile || !project.hasSpanish;
+  } catch (e) {
+    current = null;
+    info.innerHTML = `<div class="msg error">No se pudo analizar el juego: ${esc(e.message)}</div>`;
+  }
+  updateButtons();
+}
+
+// ---------------------------------------------------------------------------
+// 2. Opciones
+
+$('togglekey').onclick = () => {
+  const k = $('apikey');
+  k.type = k.type === 'password' ? 'text' : 'password';
+  $('togglekey').textContent = k.type === 'password' ? 'Ver' : 'Ocultar';
+};
+
+$('clear-cache').onclick = () => {
+  cache.clear();
+  alert('Caché de traducciones borrada.');
+};
+
+// ---------------------------------------------------------------------------
+// 3. Traducir
+
+function updateButtons() {
+  $('start').disabled = !current || Boolean(running);
+  $('pick').disabled = Boolean(running);
+  show($('cancel'), Boolean(running));
+}
+
+const state = { phases: [], log: [], warnings: [], done: 0, total: 0, message: '' };
+
+function render() {
+  show($('progress'), true);
+  $('phases').innerHTML = state.phases.map((p) => `<li class="${p.state}">${esc(p.label)}</li>`).join('');
+  const pct = state.total ? Math.round((state.done / state.total) * 100) : 0;
+  $('bar-fill').style.width = pct + '%';
+  $('status').textContent = state.message;
+  $('count').textContent = state.total ? `${fmt(state.done)} / ${fmt(state.total)} textos` : '';
+  $('warnings').textContent = state.warnings.map((w) => '⚠ ' + w).join('\n');
+  show($('warnings'), state.warnings.length > 0);
+  const log = $('log');
+  const atBottom = log.scrollTop + log.clientHeight >= log.scrollHeight - 20;
+  log.textContent = state.log.join('\n');
+  if (atBottom) log.scrollTop = log.scrollHeight;
+}
+
+let renderQueued = false;
+const renderSoon = () => {
+  if (renderQueued) return;
+  renderQueued = true;
+  requestAnimationFrame(() => {
+    renderQueued = false;
+    render();
+  });
+};
+
+const ui = {
+  phase(id, message) {
+    for (const p of state.phases) {
+      if (p.id === id) p.state = 'active';
+      else if (p.state === 'active') p.state = 'done';
+    }
+    state.message = message;
+    ui.log(message);
+  },
+  progress(done, total) {
+    state.done = done;
+    state.total = total;
+    renderSoon();
+  },
+  log(m) {
+    state.log.push(m);
+    if (state.log.length > 500) state.log.splice(0, state.log.length - 500);
+    renderSoon();
+  },
+  warn(m) {
+    state.warnings.push(m);
+    ui.log('⚠ ' + m);
+  },
+};
+
+$('cancel').onclick = () => running?.abort(new Error('Cancelado por el usuario.'));
+
+$('start').onclick = async () => {
+  if (!current || running) return;
+  const { root, mode } = current;
+  running = new AbortController();
+  updateButtons();
+  show($('result'), false);
+  Object.assign(state, {
+    phases: PHASES.map(([id, label]) => ({ id, label, state: 'pending' })),
+    log: [],
+    warnings: [],
+    done: 0,
+    total: 0,
+    message: '',
+  });
+  render();
+  const started = Date.now();
+
+  try {
+    const gameDir = root.gameDir ?? (await root.base.dir('game'));
+    let writer;
+    if (mode === 'write') {
+      // Pedimos permiso de escritura si hiciera falta.
+      const h = gameDir.handle;
+      if ((await h.queryPermission?.({ mode: 'readwrite' })) !== 'granted') {
+        if ((await h.requestPermission?.({ mode: 'readwrite' })) !== 'granted') throw new Error('Sin permiso para guardar en la carpeta del juego.');
+      }
+      writer = handleWriter(h);
+    } else {
+      writer = zipWriter(gameDir);
+    }
+
+    const result = await runAll(root, {
+      apiKey: $('apikey').value,
+      forceSpanish: $('force').checked,
+      cache,
+      writer,
+      signal: running.signal,
+      ui,
+      project: current.project,
+    });
+
+    for (const p of state.phases) if (p.state !== 'error') p.state = 'done';
+    state.message = result.ok ? 'Traducción terminada.' : 'Terminado con advertencias.';
+    render();
+
+    let zipUrl = null;
+    if (mode === 'zip') {
+      const files = [...writer.files].map(([rel, text]) => ({ name: 'game/' + rel, text }));
+      if (files.length) zipUrl = URL.createObjectURL(makeZip(files));
+    }
+    renderResult(result, Date.now() - started, zipUrl, mode, writer);
+
+    // El análisis queda viejo tras escribir.
+    current = null;
+    show($('game-info'), false);
+  } catch (e) {
+    for (const p of state.phases) if (p.state === 'active') p.state = 'error';
+    state.message = running.signal.aborted ? 'Cancelado.' : 'No se completó la traducción.';
+    render();
+    $('result').innerHTML = `<div class="msg error"><strong>${esc(state.message)}</strong>\n${esc(running.signal.aborted ? '' : e.message)}\n\nNo se escribió ningún archivo a medias. Lo ya traducido quedó en la caché: al reintentar, continúa donde quedó.</div>`;
+    show($('result'), true);
+  } finally {
+    running = null;
+    updateButtons();
+  }
+};
+
+function renderResult(r, ms, zipUrl, mode, writer) {
+  const st = r.stats;
+  const secs = Math.max(1, Math.round(ms / 1000));
+  let head;
+  if (mode === 'zip') {
+    head = zipUrl
+      ? `<div class="msg ok"><strong>¡Listo!</strong> Descarga el ZIP y descomprímelo dentro de la carpeta principal del juego (donde está el .exe). Debe quedar <code>game/tl/spanish/</code>.
+         <div class="row" style="margin-top:10px"><a class="button" href="${zipUrl}" download="traduccion-espanol.zip">Descargar ZIP</a></div>
+         ${writer.removed.has(FORCE_FILE) ? `<p class="hint">Para quitar el arranque en español, borra a mano <code>game/${FORCE_FILE}</code> y su <code>.rpyc</code>.</p>` : ''}</div>`
+      : '<div class="msg ok">No había nada nuevo que escribir.</div>';
+  } else {
+    head = r.ok
+      ? `<div class="msg ok"><strong>¡Listo!</strong> El juego ya tiene traducción al español en <code>game/tl/spanish</code>. ${
+          r.force === 'created' ? 'Ábrelo: iniciará en español.' : 'Elige "spanish" en el menú de idioma del juego (si lo tiene).'
+        }</div>`
+      : '<div class="msg warn"><strong>Terminado con advertencias.</strong> Revisa los avisos de arriba.</div>';
+  }
+
+  $('result').innerHTML = `
+    ${head}
+    <div class="stats">
+      <div class="stat"><b>${fmt(st.dialogue)}</b><span>líneas de diálogo</span></div>
+      <div class="stat"><b>${fmt(st.strings)}</b><span>textos de interfaz/menús</span></div>
+      <div class="stat"><b>${fmt(st.translated + st.fallback)}</b><span>traducidos ahora${st.fallback ? ` (${fmt(st.fallback)} por tramos)` : ''}</span></div>
+      <div class="stat"><b>${fmt(st.fromCache)}</b><span>desde la caché</span></div>
+      <div class="stat"><b>${secs} s</b><span>tiempo total</span></div>
+    </div>
+    ${r.written.length ? `<details><summary>${r.written.length} archivos escritos</summary><pre>${esc(r.written.map((w) => 'game/' + w).join('\n'))}</pre></details>` : ''}
+    ${
+      r.samples.length
+        ? `<h3>Muestra de la traducción</h3>
+           <table class="samples"><thead><tr><th>Inglés</th><th>Español</th></tr></thead><tbody>
+           ${r.samples.map((x) => `<tr><td>${esc(x.en)}</td><td>${esc(x.es)}</td></tr>`).join('')}
+           </tbody></table>`
+        : ''
+    }`;
+  show($('result'), true);
+}
+
+return {  };
+})();
+
+  </script>
+</body>
+</html>

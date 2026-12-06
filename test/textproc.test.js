@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { finish, finishSegments, latamFix, prepare, segmentsOf, tokenize } from '../lib/textproc.js';
+import { finish, finishSegments, latamFix, prepare, segmentsOf, tokenize } from '../src/textproc.js';
 
 const O = '⟦';
 const C = '⟧';
