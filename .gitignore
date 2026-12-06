@@ -21,3 +21,9 @@ errors.txt
 Thumbs.db
 .vscode/
 .idea/
+
+# Renpy Localizer
+data/
+
+# Juegos de prueba (no se suben)
+TheFreakCircus-*/
