@@ -3,7 +3,7 @@
 import { fileListDir, handleDir, handleWriter, localCache, makeZip, zipWriter } from './browser.js';
 import { blockOf } from './renpy.js';
 import { analyzeGame, findGameRoots, FORCE_FILE } from './project.js';
-import { runAll } from './pipeline.js';
+import { rewriteOutput, runAll, sameStructure } from './pipeline.js';
 
 const $ = (id) => document.getElementById(id);
 const show = (el, on) => (el.hidden = !on);
@@ -279,7 +279,7 @@ function renderResult(r, ms, zipUrl, mode, writer) {
   if (mode === 'zip') {
     head = zipUrl
       ? `<div class="msg ok"><strong>¡Listo!</strong> Descarga el ZIP y descomprímelo dentro de la carpeta principal del juego (donde está el .exe). Debe quedar <code>game/tl/spanish/</code>.
-         <div class="row" style="margin-top:10px"><a class="button" href="${zipUrl}" download="traduccion-espanol.zip">Descargar ZIP</a></div>
+         <div class="row" style="margin-top:10px"><a id="zip-link" class="button" href="${zipUrl}" download="traduccion-espanol.zip">Descargar ZIP</a></div>
          ${writer.removed.has(FORCE_FILE) ? `<p class="hint">Para quitar el arranque en español, borra a mano <code>game/${FORCE_FILE}</code> y su <code>.rpyc</code>.</p>` : ''}</div>`
       : '<div class="msg ok">No había nada nuevo que escribir.</div>';
   } else {
@@ -300,13 +300,188 @@ function renderResult(r, ms, zipUrl, mode, writer) {
       <div class="stat"><b>${secs} s</b><span>tiempo total</span></div>
     </div>
     ${r.written.length ? `<details><summary>${r.written.length} archivos escritos</summary><pre>${esc(r.written.map((w) => 'game/' + w).join('\n'))}</pre></details>` : ''}
-    ${
-      r.samples.length
-        ? `<h3>Muestra de la traducción</h3>
-           <table class="samples"><thead><tr><th>Inglés</th><th>Español</th></tr></thead><tbody>
-           ${r.samples.map((x) => `<tr><td>${esc(x.en)}</td><td>${esc(x.es)}</td></tr>`).join('')}
-           </tbody></table>`
-        : ''
-    }`;
+    <div id="editor"></div>`;
   show($('result'), true);
+  setupEditor(r, writer, mode);
+}
+
+// ---------------------------------------------------------------------------
+// 4. Revisar y corregir traducciones
+
+const PAGE = 50;
+let editor = null;
+
+function setupEditor(r, writer, mode) {
+  const items = r.order.filter((en) => r.final.has(en)).map((en, i) => ({ n: i + 1, en, edited: false }));
+  editor = { r, writer, mode, items, page: 0, query: '', onlyEdited: false, queue: Promise.resolve() };
+  if (!items.length) return;
+  $('editor').innerHTML = `
+    <h3>Revisar traducciones</h3>
+    <p class="hint">Corrige cualquier traducción. Se guarda al presionar <kbd>Enter</kbd>, al salir del campo o con <strong>Guardar</strong>
+      (<kbd>Shift</kbd>+<kbd>Enter</kbd> agrega un salto de línea, <kbd>Esc</kbd> deshace). Las etiquetas como <code>{b}</code> y las variables como <code>[nombre]</code> deben quedar igual.
+      Un mismo texto en inglés se corrige en todos los lugares donde aparece.</p>
+    <div class="row editor-bar">
+      <input id="ed-search" type="text" placeholder="Buscar en inglés o español…" autocomplete="off" spellcheck="false">
+      <label class="check inline"><input id="ed-edited" type="checkbox"><span>Solo editadas</span></label>
+    </div>
+    <div id="ed-status" class="hint"></div>
+    <div id="ed-list" class="ed-list"></div>
+    <div id="ed-pager" class="row between"></div>`;
+  let t;
+  $('ed-search').oninput = () => {
+    clearTimeout(t);
+    t = setTimeout(() => {
+      editor.query = $('ed-search').value.trim().toLowerCase();
+      editor.page = 0;
+      renderEditor();
+    }, 200);
+  };
+  $('ed-edited').onchange = () => {
+    editor.onlyEdited = $('ed-edited').checked;
+    editor.page = 0;
+    renderEditor();
+  };
+  renderEditor();
+}
+
+function filtered() {
+  const { items, query, onlyEdited, r } = editor;
+  return items.filter(
+    (it) =>
+      (!onlyEdited || it.edited) &&
+      (!query || it.en.toLowerCase().includes(query) || r.final.get(it.en).toLowerCase().includes(query)),
+  );
+}
+
+function renderEditor() {
+  const list = filtered();
+  const pages = Math.max(1, Math.ceil(list.length / PAGE));
+  editor.page = Math.min(editor.page, pages - 1);
+  const slice = list.slice(editor.page * PAGE, (editor.page + 1) * PAGE);
+  const edited = editor.items.filter((it) => it.edited).length;
+  $('ed-status').textContent =
+    `${fmt(list.length)} de ${fmt(editor.items.length)} textos` + (edited ? ` · ${fmt(edited)} corregidos` : '');
+
+  const box = $('ed-list');
+  box.innerHTML = '';
+  for (const it of slice) {
+    const row = document.createElement('div');
+    row.className = 'ed-row' + (it.edited ? ' edited' : '');
+    row.innerHTML = `
+      <div class="ed-en"><span class="ed-n">#${it.n}</span>${esc(it.en)}</div>
+      <div class="ed-es">
+        <textarea rows="1" spellcheck="true" lang="es"></textarea>
+        <div class="row ed-actions">
+          <span class="ed-msg"></span>
+          <button type="button" class="small" hidden>Guardar</button>
+        </div>
+      </div>`;
+    const ta = row.querySelector('textarea');
+    const btn = row.querySelector('button');
+    const msg = row.querySelector('.ed-msg');
+    ta.value = editor.r.final.get(it.en);
+    const grow = () => {
+      ta.style.height = 'auto';
+      ta.style.height = ta.scrollHeight + 2 + 'px';
+    };
+    const dirty = () => ta.value !== editor.r.final.get(it.en);
+    const setMsg = (text, cls = '') => {
+      msg.textContent = text;
+      msg.className = 'ed-msg ' + cls;
+    };
+    const commit = () => {
+      if (!dirty()) return;
+      const value = ta.value;
+      if (!value.trim()) return setMsg('La traducción no puede quedar vacía.', 'bad');
+      if (!sameStructure(it.en, value)) return setMsg('Faltan o sobran etiquetas {…} o variables […] del original. No se guardó.', 'bad');
+      setMsg('Guardando…');
+      btn.hidden = true;
+      saveEdit(it, value).then(
+        () => {
+          row.classList.add('edited');
+          if (!dirty()) setMsg('Guardado ✓', 'good');
+        },
+        (e) => {
+          setMsg('No se pudo guardar: ' + e.message, 'bad');
+          btn.hidden = !dirty();
+        },
+      );
+    };
+    ta.oninput = () => {
+      grow();
+      btn.hidden = !dirty();
+      setMsg(dirty() ? 'Sin guardar' : '');
+    };
+    ta.onkeydown = (ev) => {
+      if (ev.key === 'Enter' && !ev.shiftKey && !ev.isComposing) {
+        ev.preventDefault();
+        commit();
+      } else if (ev.key === 'Escape') {
+        ta.value = editor.r.final.get(it.en);
+        ta.oninput();
+      }
+    };
+    ta.onblur = commit;
+    btn.onmousedown = (ev) => ev.preventDefault(); // que el clic no dispare antes el blur
+    btn.onclick = commit;
+    box.appendChild(row);
+    requestAnimationFrame(grow);
+  }
+
+  const pager = $('ed-pager');
+  pager.innerHTML = '';
+  if (pages > 1) {
+    const mk = (label, to, disabled) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'secondary small';
+      b.textContent = label;
+      b.disabled = disabled;
+      b.onclick = () => {
+        editor.page = to;
+        renderEditor();
+        $('editor').scrollIntoView({ block: 'start' });
+      };
+      return b;
+    };
+    pager.append(
+      mk('← Anterior', editor.page - 1, editor.page === 0),
+      Object.assign(document.createElement('span'), { className: 'hint', textContent: `Página ${editor.page + 1} de ${pages}` }),
+      mk('Siguiente →', editor.page + 1, editor.page >= pages - 1),
+    );
+  }
+}
+
+/** Guarda una corrección: caché + archivos tl (en orden, una a la vez). */
+function saveEdit(it, value) {
+  const ed = editor;
+  const job = ed.queue.then(async () => {
+    const old = ed.r.final.get(it.en);
+    ed.r.final.set(it.en, value);
+    try {
+      await rewriteOutput(ed.r.project, ed.r.final, ed.writer, ed.r.prefixes);
+    } catch (e) {
+      ed.r.final.set(it.en, old);
+      throw e;
+    }
+    cache.set(it.en, value);
+    await cache.save();
+    it.edited = true;
+    if (ed.mode === 'zip') refreshZip(ed.writer);
+    if (editor === ed) {
+      const n = ed.items.filter((x) => x.edited).length;
+      const st = $('ed-status');
+      st.textContent = st.textContent.replace(/ · .*$/, '') + ` · ${fmt(n)} corregidos`;
+    }
+  });
+  ed.queue = job.catch(() => {});
+  return job;
+}
+
+function refreshZip(writer) {
+  const a = $('zip-link');
+  if (!a) return;
+  const files = [...writer.files].map(([rel, text]) => ({ name: 'game/' + rel, text }));
+  URL.revokeObjectURL(a.href);
+  a.href = URL.createObjectURL(makeZip(files));
 }

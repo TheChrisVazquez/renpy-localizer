@@ -110,13 +110,16 @@ export async function writeOutput(project, final, writer, { forceSpanish }) {
   };
   const out = buildOutput(project, tr);
   const written = [];
+  // Lo que había antes de lo agregado, para poder reescribir al editar.
+  const prefixes = new Map();
 
   for (const [file, text] of out) {
     const rel = `tl/${LANGUAGE}/${file}`;
     const prev = await writer.readText(rel);
     // Igual que Ren'Py: BOM al crear; un salto de línea antes de lo agregado.
-    const body = prev === null ? '﻿\n' + text : prev + (prev.endsWith('\n') ? '' : '\n') + '\n' + text;
-    await writer.writeText(rel, body);
+    const prefix = prev === null ? '﻿\n' : prev + (prev.endsWith('\n') ? '' : '\n') + '\n';
+    prefixes.set(rel, { prefix, body: prefix + text });
+    await writer.writeText(rel, prefix + text);
     written.push(rel);
   }
 
@@ -132,7 +135,31 @@ export async function writeOutput(project, final, writer, { forceSpanish }) {
       force = 'removed';
     }
   }
-  return { written, force };
+  return { written, force, prefixes };
+}
+
+/** ¿La traducción `dst` conserva etiquetas y variables de `src`? */
+export function sameStructure(src, dst) {
+  const a = structure(src);
+  return a === null || a === structure(dst);
+}
+
+/**
+ * Reescribe los archivos de esta pasada con las traducciones de `final`
+ * (tras editar alguna). Solo toca los archivos que cambian.
+ */
+export async function rewriteOutput(project, final, writer, prefixes) {
+  const out = buildOutput(project, (s) => final.get(s));
+  const changed = [];
+  for (const [file, text] of out) {
+    const rel = `tl/${LANGUAGE}/${file}`;
+    const p = prefixes.get(rel);
+    if (!p || p.body === p.prefix + text) continue;
+    await writer.writeText(rel, p.prefix + text);
+    p.body = p.prefix + text;
+    changed.push(rel);
+  }
+  return changed;
 }
 
 /** Relee los tl escritos y confirma que no quede nada pendiente. */
@@ -165,7 +192,7 @@ export async function runAll(root, { apiKey, forceSpanish, cache, writer, signal
 
   ui.phase('write', 'Escribiendo game/tl/spanish…');
   if (signal?.aborted) throw signal.reason ?? new Error('Cancelado');
-  const { written, force } = await writeOutput(project, final, writer, { forceSpanish });
+  const { written, force, prefixes } = await writeOutput(project, final, writer, { forceSpanish });
 
   ui.phase('verify', 'Verificando lo escrito…');
   const v = writer.canRead ? await verifyWritten(project, writer, written) : null;
@@ -187,5 +214,10 @@ export async function runAll(root, { apiKey, forceSpanish, cache, writer, signal
     force,
     verify: v,
     samples,
+    // Para el editor de traducciones.
+    project,
+    final,
+    prefixes,
+    order: project.texts(),
   };
 }
