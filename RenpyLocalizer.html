@@ -284,6 +284,7 @@ button.link {
 button.link:not(:disabled):hover { background: none; color: hsl(var(--foreground)); }
 
 [hidden] { display: none !important; }
+.ed-finish { display: flex; align-items: center; justify-content: flex-end; gap: 12px; margin-top: 20px; padding-top: 16px; border-top: 1px solid hsl(var(--border)); }
 
   </style>
 </head>
@@ -3250,7 +3251,11 @@ function setupEditor(r, writer, mode) {
     </div>
     <div id="ed-status" class="hint"></div>
     <div id="ed-list" class="ed-list"></div>
-    <div id="ed-pager" class="row between"></div>`;
+    <div id="ed-pager" class="row between"></div>
+    <div class="ed-finish">
+      <button id="ed-finish" class="primary" type="button">Finalizar</button>
+    </div>`;
+  $('ed-finish').onclick = finishEditor;
   let t;
   $('ed-search').oninput = () => {
     clearTimeout(t);
@@ -3400,6 +3405,28 @@ function saveEdit(it, value) {
   });
   ed.queue = job.catch(() => {});
   return job;
+}
+
+/** Guarda lo pendiente y cierra la revisión. */
+async function finishEditor() {
+  const ed = editor;
+  const btn = $('ed-finish');
+  btn.disabled = true;
+  // Lo que se esté editando se guarda al perder el foco.
+  document.activeElement?.blur?.();
+  await ed.queue;
+  const bad = [...$('ed-list').querySelectorAll('.ed-msg.bad')].length;
+  if (bad && !confirm(`${bad} corrección(es) no se pudieron guardar (etiquetas o variables distintas, o vacías). ¿Finalizar de todos modos y descartarlas?`)) {
+    btn.disabled = false;
+    return;
+  }
+  const n = ed.items.filter((x) => x.edited).length;
+  const where = ed.mode === 'zip' ? 'el ZIP (descárgalo de nuevo si ya lo habías bajado)' : '<code>game/tl/spanish</code>';
+  editor = null;
+  $('editor').innerHTML = `<div class="msg ok"><strong>Revisión terminada.</strong> ${
+    n ? `${fmt(n)} corrección${n === 1 ? '' : 'es'} guardada${n === 1 ? '' : 's'} en ${where}.` : 'No se hicieron correcciones.'
+  } Ya puedes abrir el juego o elegir otra carpeta.</div>`;
+  $('result').scrollIntoView({ block: 'start', behavior: 'smooth' });
 }
 
 function refreshZip(writer) {

@@ -277,3 +277,4 @@ button.link {
 button.link:not(:disabled):hover { background: none; color: hsl(var(--foreground)); }
 
 [hidden] { display: none !important; }
+.ed-finish { display: flex; align-items: center; justify-content: flex-end; gap: 12px; margin-top: 20px; padding-top: 16px; border-top: 1px solid hsl(var(--border)); }
